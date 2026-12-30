@@ -1,0 +1,21 @@
+# Build outputs
+target/
+*.class
+*.jar
+*.war
+
+# Node dependencies (planet_map_vendor.bundle.js is already bundled)
+node_modules/
+
+# Local agent & temporary working files
+.agents/
+src/main/tmp_voice_ref/
+tmp_enemy_refs/
+
+# IDE & OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log

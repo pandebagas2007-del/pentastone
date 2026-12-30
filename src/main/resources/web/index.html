@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pentastone: The Five Cosmic Stones — 2D Fighting Edition</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%23fde047'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='32,4 58,24 48,58 16,58 6,24' fill='url(%23g)' stroke='%230b1224' stroke-width='4'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div id="app">
+    <!-- TITLE SCREEN: AAA BORDERLESS COSMIC COMPOSITION -->
+    <section id="screen-title" class="screen active" aria-label="Layar Judul Pentastone">
+        <div class="title-bg" aria-hidden="true"></div>
+        <div class="title-vignette" aria-hidden="true"></div>
+        <canvas id="title-particles" class="title-particles" aria-hidden="true"></canvas>
+        <button id="btn-audio-title" type="button" class="audio-toggle-btn audio-btn-floating-title" aria-label="Pengaturan Audio" title="Audio & Suara Karakter (Tekan M untuk Mute)">
+            <svg class="audio-icon audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <svg class="audio-icon audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+            <span class="audio-btn-text">Audio</span>
+        </button>
+
+        <!-- 5 FLOATING COSMIC STONES ARC -->
+        <div class="title-stones-arc" aria-hidden="true">
+            <div class="title-stone stone-power" data-stone="POWER">
+                <span class="stone-aura"></span>
+                <img id="title-stone-POWER" alt="Power Stone">
+            </div>
+            <div class="title-stone stone-space" data-stone="SPACE">
+                <span class="stone-aura"></span>
+                <img id="title-stone-SPACE" alt="Space Stone">
+            </div>
+            <div class="title-stone stone-time" data-stone="TIME">
+                <span class="stone-aura"></span>
+                <img id="title-stone-TIME" alt="Time Stone">
+            </div>
+            <div class="title-stone stone-reality" data-stone="REALITY">
+                <span class="stone-aura"></span>
+                <img id="title-stone-REALITY" alt="Reality Stone">
+            </div>
+            <div class="title-stone stone-mind" data-stone="MIND">
+                <span class="stone-aura"></span>
+                <img id="title-stone-MIND" alt="Mind Stone">
+            </div>
+        </div>
+
+        <!-- HERO FLANKS & ROCK LEDGES (DESKTOP >= 1024px) -->
+        <div class="title-heroes" aria-hidden="true">
+            <div class="title-hero-mist mist-left"></div>
+            <div class="title-hero-mist mist-right"></div>
+            <img id="title-ledge-left" class="title-rock-ledge ledge-left" alt="">
+            <img id="title-ledge-right" class="title-rock-ledge ledge-right" alt="">
+            <div class="hero-ground-shadow shadow-paladin"></div>
+            <div class="hero-ground-shadow shadow-warrior"></div>
+            <div class="hero-ground-shadow shadow-assassin"></div>
+            <div class="mage-levitation-halo"></div>
+            <img id="title-hero-MAGE" class="title-hero-sprite hero-mage" alt="Chrono Mage">
+            <img id="title-hero-PALADIN" class="title-hero-sprite hero-paladin" alt="Solar Paladin">
+            <img id="title-hero-WARRIOR" class="title-hero-sprite hero-warrior" alt="Aether Warrior">
+            <img id="title-hero-ASSASSIN" class="title-hero-sprite hero-assassin" alt="Void Assassin">
+        </div>
+
+        <!-- CENTER HERO BRANDING (NO BORDERED CARD) -->
+        <div class="title-center">
+            <div class="title-scrim" aria-hidden="true"></div>
+
+            <div class="title-pills" role="list">
+                <span class="title-pill" role="listitem">2D / 2.5D COSMIC FIGHTING RPG</span>
+                <span class="title-pill title-pill-accent" role="listitem">WEB EDITION &bull; 60 FPS</span>
+            </div>
+
+            <div class="title-logo-wrap">
+                <h1 class="title-logo" data-text="PENTASTONE">PENTASTONE</h1>
+            </div>
+
+            <div class="title-subtitle-row">
+                <span class="subtitle-rule rule-left" aria-hidden="true"></span>
+                <svg class="subtitle-star" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z"/>
+                </svg>
+                <p class="title-subtitle">THE FIVE COSMIC STONES</p>
+                <svg class="subtitle-star" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z"/>
+                </svg>
+                <span class="subtitle-rule rule-right" aria-hidden="true"></span>
+            </div>
+
+            <p class="title-tagline">Taklukkan 5 Planet Penjaga Batu Kosmik, hadapi Oblivion Sovereign di pusat Singularity Throne.</p>
+
+            <div class="title-actions">
+                <button id="btn-start-game" type="button" class="title-cta-primary">
+                    <span class="cta-corners" aria-hidden="true"></span>
+                    <span class="cta-sheen" aria-hidden="true"></span>
+                    <svg class="btn-svg-icon icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 4.5 L20 12 L7 19.5 Z"/>
+                    </svg>
+                    <span class="btn-label">MULAI PETUALANGAN</span>
+                </button>
+
+                <div class="title-secondary-row">
+                    <button id="btn-info-title" type="button" class="title-cta-secondary title-cta-guide">
+                        <svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="6" width="20" height="12" rx="4"/>
+                            <path d="M6 12h4M8 10v4"/>
+                            <circle cx="15.5" cy="11" r="0.8" fill="currentColor" stroke="none"/>
+                            <circle cx="18" cy="13" r="0.8" fill="currentColor" stroke="none"/>
+                        </svg>
+                        <span class="btn-label">PANDUAN &amp; KONTROL</span>
+                    </button>
+
+                    <button id="btn-exit-game" type="button" class="title-cta-secondary title-cta-exit">
+                        <svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                            <path d="M6 6 L18 18 M18 6 L6 18"/>
+                        </svg>
+                        <span class="btn-label">KELUAR GAME</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM DOCKED CONTROL STRIP & CORNER METADATA -->
+        <footer class="title-bottom-hud">
+            <div class="title-corner title-corner-left">PENTASTONE &copy; 2026</div>
+
+            <div class="title-control-dock" aria-label="Ringkasan kontrol">
+                <div class="dock-line dock-desktop">
+                    <strong class="dock-label">DESKTOP:</strong>
+                    <span class="dock-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Gerak</span>
+                    <span class="dock-sep">&bull;</span>
+                    <span class="dock-group"><kbd>Shift</kbd> Dash</span>
+                    <span class="dock-sep">&bull;</span>
+                    <span class="dock-group"><kbd>J</kbd> Light</span>
+                    <span class="dock-sep">&bull;</span>
+                    <span class="dock-group"><kbd>K</kbd> Heavy</span>
+                    <span class="dock-sep">&bull;</span>
+                    <span class="dock-group"><kbd>L</kbd> Skill</span>
+                    <span class="dock-sep">&bull;</span>
+                    <span class="dock-group"><kbd>U</kbd> Parry</span>
+                    <span class="dock-sep">&bull;</span>
+                    <span class="dock-group"><kbd>1</kbd><kbd>2</kbd> Potion</span>
+                </div>
+                <div class="dock-line dock-mobile">
+                    <strong class="dock-label">MOBILE:</strong>
+                    <span>Dual-Mode Virtual Joystick &amp; Action Buttons (Multi-Touch)</span>
+                </div>
+            </div>
+
+            <div class="title-corner title-corner-right">
+                <span>v1.0.0 &bull; 60 FPS</span>
+                <span class="corner-sub">HTML5 Canvas Engine</span>
+            </div>
+        </footer>
+    </section>
+
+    <!-- SETUP SCREEN: AAA FULL-VIEWPORT 2-COLUMN CHARACTER PREPARATION -->
+    <section id="screen-setup" class="screen" aria-label="Persiapan Pertandingan dan Pemilihan Karakter">
+        <div class="setup-bg" aria-hidden="true"></div>
+        <div class="setup-vignette" aria-hidden="true"></div>
+        <canvas id="setup-particles" class="setup-particles" aria-hidden="true"></canvas>
+
+        <div class="setup-shell">
+            <header class="setup-topbar">
+                <div class="setup-title-group">
+                    <span class="setup-pill">PERSIAPAN PERTANDINGAN</span>
+                    <h2>PILIH TAKDIR KOSMIK ANDA</h2>
+                </div>
+
+                <div class="setup-topbar-right">
+                    <div class="name-row setup-name-dock">
+                        <label for="hero-name-input">Nama Guardian:</label>
+                        <div class="name-input-wrap">
+                            <input id="hero-name-input" type="text" maxlength="18" placeholder="Nova" value="Nova" autocomplete="off">
+                            <svg class="name-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 20h9"/>
+                                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <button id="btn-audio-setup" type="button" class="audio-toggle-btn" aria-label="Pengaturan Audio" title="Audio & Suara Karakter (Tekan M untuk Mute)">
+                        <svg class="audio-icon audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                        </svg>
+                        <svg class="audio-icon audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <line x1="23" y1="9" x2="17" y2="15"/>
+                            <line x1="17" y1="9" x2="23" y2="15"/>
+                        </svg>
+                        <span class="audio-btn-text">Audio</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="setup-columns">
+                <!-- KOLOM KIRI: AAA HERO SHOWCASE PANEL -->
+                <div id="hero-showcase" class="hero-showcase"></div>
+
+                <!-- KOLOM KANAN: DIFFICULTY, HERO 2x2 BANNER GRID & ACTION FOOTER -->
+                <div class="setup-controls-col">
+                    <div class="setup-section setup-panel setup-diff-panel">
+                        <h3>1. Tingkat Kesulitan</h3>
+                        <div id="difficulty-grid" class="difficulty-grid" role="group" aria-label="Pilih Tingkat Kesulitan"></div>
+                    </div>
+
+                    <div class="setup-section setup-panel setup-hero-panel">
+                        <h3>2. Pilih Cosmic Guardian</h3>
+                        <div id="hero-grid" class="hero-grid" role="group" aria-label="Pilih Cosmic Guardian"></div>
+                    </div>
+
+                    <footer class="setup-footer">
+                        <button id="btn-back-title" type="button" class="setup-btn-secondary setup-btn-back">
+                            <svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M15 18l-6-6 6-6"/>
+                            </svg>
+                            <span>KEMBALI</span>
+                        </button>
+
+                        <button id="btn-start-practice" type="button" class="setup-btn-secondary setup-btn-practice">
+                            <svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/>
+                                <path d="M13 19l6-6"/>
+                                <path d="M16 16l4 4"/>
+                                <path d="M19 21l2-2"/>
+                                <path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/>
+                                <path d="M5 13l6 6"/>
+                                <path d="M4 20l4-4"/>
+                                <path d="M3 19l2 2"/>
+                            </svg>
+                            <span>LATIHAN KARAKTER</span>
+                        </button>
+
+                        <button id="btn-confirm-setup" type="button" class="setup-cta-primary">
+                            <span class="cta-corners" aria-hidden="true"></span>
+                            <span class="cta-sheen" aria-hidden="true"></span>
+                            <svg class="btn-svg-icon icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7 4.5 L20 12 L7 19.5 Z"/>
+                            </svg>
+                            <span>MULAI PERJALANAN</span>
+                        </button>
+                    </footer>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRO CUTSCENE SINEMATIK -->
+    <section id="screen-cutscene" class="screen">
+        <div id="cutscene-bg" class="cutscene-bg"></div>
+        <div class="cutscene-vignette"></div>
+        <canvas id="cutscene-particles" class="cutscene-particles"></canvas>
+        <div class="letterbox-bar letterbox-top"></div>
+        <div class="letterbox-bar letterbox-bottom"></div>
+
+        <button id="btn-audio-cutscene" type="button" class="audio-toggle-btn cutscene-audio-btn" aria-label="Pengaturan Audio" title="Audio & Suara Karakter (Tekan M untuk Mute)">
+            <svg class="audio-icon audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+            <svg class="audio-icon audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+            <span class="audio-btn-text">Audio</span>
+        </button>
+        <button id="btn-cutscene-skip" class="btn-small cutscene-skip">Lewati (Skip) &raquo;</button>
+
+        <div class="cutscene-stage">
+            <div class="cutscene-portraits">
+                <img id="cutscene-hero-img" class="cutscene-actor" src="/images/hero_warrior.jpeg" alt="Hero">
+                <img id="cutscene-boss-img" class="cutscene-actor boss-silhouette hidden" src="/images/bg_realm_6.jpeg" alt="Oblivion">
+            </div>
+            <div class="cutscene-dialogue-box">
+                <div class="cutscene-meta">
+                    <div class="cutscene-speaker-wrap">
+                        <span id="cutscene-speaker" class="badge">AETHER WARRIOR</span>
+                        <div id="cutscene-voice-wave" class="voice-wave" aria-hidden="true" title="Suara Karakter Aktif">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <div id="cutscene-dots" class="cutscene-dots"></div>
+                </div>
+                <p id="cutscene-text" class="cutscene-text"></p>
+                <div class="cutscene-actions">
+                    <span class="cutscene-hint">Tekan Space / Enter atau klik Lanjut</span>
+                    <div class="cutscene-btn-group">
+                        <button id="btn-cutscene-replay-voice" type="button" class="btn-small cutscene-replay-btn" title="Putar ulang suara karakter">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                            </svg>
+                            <span>Ulangi Suara</span>
+                        </button>
+                        <button id="btn-cutscene-next" class="btn-primary">Lanjut &rsaquo;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLAR SYSTEM MAP SCREEN -->
+    <section id="screen-map" class="screen">
+        <header class="map-hud">
+            <div class="hud-hero-info">
+                <div class="hud-hero-avatar-wrap">
+                    <img id="map-hero-portrait" src="/images/hero_warrior.jpeg" alt="Hero">
+                </div>
+                <div class="hud-hero-meta">
+                    <div id="map-hero-name" class="hud-name">Nova</div>
+                    <div id="map-hero-stats" class="hud-sub">Lv.1 • HP 180/180 • MEDIUM</div>
+                </div>
+            </div>
+
+            <div class="map-hud-center">
+                <div class="map-title-emblem">
+                    <span class="map-emblem-kicker">THE COSMIC ORBITS</span>
+                    <h2 class="map-emblem-title">Tata Surya Pentastone</h2>
+                </div>
+                <div class="stones-hud-wrap">
+                    <div id="map-stones-bar" class="stones-bar" aria-label="Koleksi 5 Batu Kosmik (klik atau arahkan untuk melihat buff)"></div>
+                    <div id="map-stone-popover" class="stone-buff-popover hidden" role="dialog" aria-live="polite" aria-label="Detail Buff Batu Kosmik">
+                        <div class="stone-pop-head">
+                            <div class="stone-pop-icon-wrap">
+                                <img id="stone-pop-img" src="/images/stone1.jpeg" alt="">
+                            </div>
+                            <div class="stone-pop-meta">
+                                <div class="stone-pop-title-row">
+                                    <strong id="stone-pop-name">Power Stone</strong>
+                                    <span id="stone-pop-status" class="stone-pop-status">BELUM DIPEROLEH</span>
+                                </div>
+                                <span id="stone-pop-origin" class="stone-pop-origin">Planet 1 • Nebula of Destruction</span>
+                            </div>
+                            <button id="btn-close-stone-pop" type="button" class="btn-icon stone-pop-close" aria-label="Tutup">&times;</button>
+                        </div>
+                        <p id="stone-pop-desc" class="stone-pop-desc"></p>
+                        <div class="stone-pop-buffs-label">EFEK BUFF BATU:</div>
+                        <ul id="stone-pop-effects" class="stone-pop-effects"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hud-actions">
+                <button id="btn-map-heal" class="btn-small map-hud-btn" title="Gunakan Celestial Potion">HP Potion (<span id="map-hp-pot">3</span>)</button>
+                <button id="btn-info-map" class="btn-small map-hud-btn">Info &amp; Kontrol</button>
+                <button id="btn-audio-map" type="button" class="btn-small map-hud-btn audio-toggle-btn" aria-label="Pengaturan Audio" title="Audio & Suara Karakter (Tekan M untuk Mute)">
+                    <svg class="audio-icon audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    </svg>
+                    <svg class="audio-icon audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <line x1="23" y1="9" x2="17" y2="15"/>
+                        <line x1="17" y1="9" x2="23" y2="15"/>
+                    </svg>
+                    <span class="audio-btn-text">Audio</span>
+                </button>
+                <button id="btn-toggle-touch-map" class="btn-small map-hud-btn">Mode Touch: Auto</button>
+                <button id="btn-map-restart" class="btn-small map-hud-btn btn-danger">Reset</button>
+            </div>
+        </header>
+
+        <div class="map-stage">
+            <canvas id="map-canvas"></canvas>
+            <iframe id="planet-map-frame" class="planet-map-frame" src="/planet-map.html" title="Peta planet"></iframe>
+            <div id="planet-info-card" class="planet-card hidden">
+                <div class="planet-card-header">
+                    <span id="planet-card-badge" class="badge">PLANET 1</span>
+                    <button id="btn-close-planet" class="btn-icon">&times;</button>
+                </div>
+                <div class="planet-card-preview">
+                    <img id="planet-card-img" src="/images/planet_1.png" alt="Preview Planet">
+                </div>
+                <h3 id="planet-card-title">Nebula of Destruction</h3>
+                <p id="planet-card-desc"></p>
+                <div id="planet-card-stages" class="planet-stages"></div>
+                <button id="btn-enter-realm" class="btn-primary">MASUKI ARENA</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- BATTLE ARENA SCREEN -->
+    <section id="screen-battle" class="screen">
+        <canvas id="battle-canvas"></canvas>
+
+        <!-- TOP UTILITY BAR -->
+        <div class="battle-top-controls">
+            <button id="btn-info-battle" class="btn-small">Info</button>
+            <button id="btn-audio-battle" type="button" class="btn-small audio-toggle-btn" aria-label="Pengaturan Audio" title="Audio & Suara Karakter (Tekan M untuk Mute)">
+                <svg class="audio-icon audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+                <svg class="audio-icon audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <line x1="23" y1="9" x2="17" y2="15"/>
+                    <line x1="17" y1="9" x2="23" y2="15"/>
+                </svg>
+                <span class="audio-btn-text">Audio</span>
+            </button>
+            <button id="btn-toggle-touch" class="btn-small">Touch Pad</button>
+            <button id="btn-flee-battle" class="btn-small btn-danger">Mundur ke Peta</button>
+        </div>
+
+        <aside class="battle-keyboard-controls" aria-label="Kontrol keyboard">
+            <span class="kb-title">KONTROL:</span>
+            <span class="kb-item"><kbd>A</kbd><kbd>D</kbd> Gerak</span>
+            <span class="kb-item"><kbd>W</kbd> Lompat</span>
+            <span class="kb-item"><kbd>S</kbd> Jongkok</span>
+            <span class="kb-item"><kbd>Shift</kbd> Dash</span>
+            <span class="kb-item"><kbd>J</kbd> Light</span>
+            <span class="kb-item"><kbd>K</kbd> Heavy</span>
+            <span class="kb-item"><kbd>L</kbd> Skill/Ult</span>
+            <span class="kb-item"><kbd>I</kbd> Meteor</span>
+            <span class="kb-item"><kbd>U</kbd> Block/Parry</span>
+            <span class="kb-item"><kbd>1</kbd><kbd>2</kbd> Potion</span>
+            <span class="kb-item kb-hide-hint"><kbd>H</kbd> Sembunyikan</span>
+        </aside>
+
+        <!-- DIALOGUE / WARNING / RESULT OVERLAY -->
+        <div id="battle-overlay" class="battle-overlay hidden">
+            <div class="overlay-box">
+                <div id="overlay-badge" class="badge">STAGE 1</div>
+                <h2 id="overlay-title">WARNING: GUARDIAN BOSS APPROACHING!</h2>
+                <div id="overlay-stone-card" class="overlay-stone-card hidden">
+                    <div class="overlay-stone-header">
+                        <div class="overlay-stone-orb">
+                            <img id="overlay-stone-img" src="/images/stone1.jpeg" alt="Cosmic Stone">
+                        </div>
+                        <div class="overlay-stone-identity">
+                            <span id="overlay-stone-progress" class="overlay-stone-progress">1 / 5 BATU KOSMIK</span>
+                            <h3 id="overlay-stone-name">Power Stone</h3>
+                            <span id="overlay-stone-tag" class="overlay-stone-tag">ATK +20%</span>
+                        </div>
+                    </div>
+                    <div class="overlay-stone-buff-title">BUFF PERMANEN &amp; PASIF AKTIF:</div>
+                    <ul id="overlay-stone-effects" class="overlay-stone-effects"></ul>
+                </div>
+                <p id="overlay-text"></p>
+                <div id="overlay-actions" class="overlay-actions">
+                    <button id="btn-overlay-continue" class="btn-primary">LANJUTKAN</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOBILE MULTI-TOUCH CONTROLS -->
+        <div id="touch-controls" class="touch-controls hidden">
+            <div class="touch-left">
+                <div id="virtual-joystick" class="joystick-base">
+                    <div id="joystick-knob" class="joystick-knob"></div>
+                    <span class="joy-dir joy-up">W</span>
+                    <span class="joy-dir joy-down">S</span>
+                    <span class="joy-dir joy-left">A</span>
+                    <span class="joy-dir joy-right">D</span>
+                </div>
+            </div>
+            <div class="touch-right">
+                <div class="touch-row">
+                    <button class="touch-btn btn-pot" data-action="potionHp">HP<br><small id="touch-hp-cnt">3</small></button>
+                    <button class="touch-btn btn-pot" data-action="potionMp">MP<br><small id="touch-mp-cnt">2</small></button>
+                    <button class="touch-btn btn-dash" data-action="dash">DASH</button>
+                    <button class="touch-btn btn-meteor hidden" data-action="meteor">METEOR</button>
+                </div>
+                <div class="touch-row">
+                    <button class="touch-btn btn-block" data-action="block">BLOCK</button>
+                    <button class="touch-btn btn-light" data-action="light">LIGHT</button>
+                    <button class="touch-btn btn-heavy" data-action="heavy">HEAVY</button>
+                    <button class="touch-btn btn-skill" data-action="special">SKILL</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL MENU INFORMASI & KONTROL -->
+    <div id="info-modal" class="info-modal hidden">
+        <div class="info-dialog">
+            <div class="info-header">
+                <div>
+                    <span class="badge">PANDUAN BERMAIN</span>
+                    <h2>INFORMASI &amp; KONTROL PENTASTONE</h2>
+                </div>
+                <button id="btn-close-info" class="btn-icon" aria-label="Tutup">&times;</button>
+            </div>
+
+            <div class="info-body">
+                <div class="info-section">
+                    <h3>Kontrol Desktop (Keyboard)</h3>
+                    <div class="key-grid">
+                        <div class="key-item"><kbd>W</kbd> / <kbd>&uarr;</kbd><span>Lompat</span></div>
+                        <div class="key-item"><kbd>A</kbd> / <kbd>D</kbd><span>Maju / Mundur</span></div>
+                        <div class="key-item"><kbd>S</kbd> / <kbd>&darr;</kbd><span>Jongkok / Guard</span></div>
+                        <div class="key-item"><kbd>Shift</kbd> / <kbd>2x A/D</kbd><span>Dash Cepat</span></div>
+                        <div class="key-item"><kbd>J</kbd><span>Light Attack (Cepat)</span></div>
+                        <div class="key-item"><kbd>K</kbd><span>Heavy Attack (Knockback)</span></div>
+                        <div class="key-item"><kbd>L</kbd><span>Special Skill (Mage: Bola Api; Ultimate non-Mage: cooldown 5 detik)</span></div>
+                        <div class="key-item"><kbd>I</kbd><span>Meteor Mage (60 MP)</span></div>
+                        <div class="key-item"><kbd>U</kbd><span>Block / Cosmic Parry (Tahan)</span></div>
+                        <div class="key-item"><kbd>1</kbd> / <kbd>2</kbd><span>HP Potion / MP Potion (Mage)</span></div>
+                        <div class="key-item"><kbd>M</kbd><span>Mute / Unmute Audio</span></div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>Kontrol Mobile (Touchscreen)</h3>
+                    <ul class="info-list">
+                        <li><strong>Virtual Joystick (Kiri Bawah):</strong> Geser kiri/kanan untuk bergerak, atas untuk lompat, bawah untuk jongkok.</li>
+                        <li><strong>Tombol Aksi Sirkular (Kanan Bawah):</strong> <code>LIGHT</code>, <code>HEAVY</code>, <code>SKILL</code>, <code>BLOCK</code> (tahan), <code>DASH</code>, dan <code>HP</code> Potion. MP Potion serta tombol <code>METEOR</code> hanya tersedia untuk Mage.</li>
+                        <li><strong>Mode Touch:</strong> Dapat dinyalakan/dimatikan kapan saja lewat tombol <em>Touch Pad / Mode Touch</em>.</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h3>Mekanik &amp; Hal Penting Lainnya</h3>
+                    <ul class="info-list">
+                        <li><strong>Cosmic Parry:</strong> Tekan <code>U</code> / <code>BLOCK</code> tepat sebelum serangan musuh mengenai Anda untuk membatalkan damage dan membuat musuh terkena <em>stun</em>!</li>
+                        <li><strong>Alur Planet (Stage 1–3):</strong> Planet 1–5 terdiri dari 2 gelombang Minion lalu Guardian Boss. Planet ke-6 (<strong>The Singularity Throne</strong>) di pusat orbit baru terbuka setelah <strong>5 Cosmic Stones</strong> terkumpul.</li>
+                        <li><strong>Final Boss 2 Fase:</strong> <em>Oblivion Sovereign</em> masuk ke <strong>Cosmic Enraged Phase</strong> saat HP &le; 50%. Pada mode <strong>Extreme</strong>, serangan bos bertanda merah muda bersifat <em>Unblockable</em> (hindari dengan lompat/dash!).</li>
+                        <li><strong>Efek Buff 5 Batu Kosmik (Setiap batu juga memberi bonus permanen +20 Max HP, +11 ATK, +3 DEF):</strong>
+                            <ul class="info-sublist">
+                                <li><strong>Power Stone (P1):</strong> +20% Total ATK di semua serangan &amp; skill.</li>
+                                <li><strong>Space Stone (P2):</strong> +18% Kecepatan Gerak &amp; Dash, -28% Cooldown Dash.</li>
+                                <li><strong>Reality Stone (P3):</strong> Regenerasi +1.8 HP/detik selama bertarung.</li>
+                                <li><strong>Time Stone (P4):</strong> -22% Durasi &amp; Cooldown Serangan; Regen MP 4.5/detik (Mage).</li>
+                                <li><strong>Mind Stone (P5):</strong> -35% Durasi Hitstun musuh; +30% Max MP &amp; +25% MP Awal (Mage).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-footer">
+                <button id="btn-close-info-bottom" class="btn-primary">MENGERTI, LANJUTKAN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO MIXER & CHARACTER VOICE POPOVER -->
+    <div id="audio-mixer-popover" class="audio-mixer-popover hidden" role="dialog" aria-label="Pengaturan Audio dan Suara Karakter">
+        <div class="audio-mixer-header">
+            <span class="badge">AUDIO &amp; SUARA KARAKTER</span>
+            <button id="btn-close-audio-mixer" type="button" class="btn-icon" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="audio-mixer-body">
+            <button id="btn-audio-mute-all" type="button" class="audio-mute-pill">
+                <span id="audio-mute-status">Audio Aktif — Klik untuk Mute [M]</span>
+            </button>
+
+            <label class="audio-slider-row">
+                <span>Master</span>
+                <input id="audio-slider-master" type="range" min="0" max="100" value="85">
+                <strong id="audio-val-master">85%</strong>
+            </label>
+            <label class="audio-slider-row">
+                <span>Musik (BGM)</span>
+                <input id="audio-slider-bgm" type="range" min="0" max="100" value="45">
+                <strong id="audio-val-bgm">45%</strong>
+            </label>
+            <label class="audio-slider-row">
+                <span>Efek Tarung</span>
+                <input id="audio-slider-sfx" type="range" min="0" max="100" value="82">
+                <strong id="audio-val-sfx">82%</strong>
+            </label>
+            <label class="audio-slider-row">
+                <span>Suara Karakter</span>
+                <input id="audio-slider-voice" type="range" min="0" max="100" value="90">
+                <strong id="audio-val-voice">90%</strong>
+            </label>
+
+            <label class="audio-tts-row">
+                <input id="audio-tts-toggle" type="checkbox" checked>
+                <span>Narasi &amp; Dialog Suara Karakter (Backstory + Ult)</span>
+            </label>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,2105 @@
+﻿===== FILE: pom.xml =====
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.pentastone</groupId>
+    <artifactId>pentastone</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>Pentastone: The Five Cosmic Stones</name>
+    <description>Turn-based Cosmic RPG Console Game built with Java 17 and Maven.</description>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <junit.jupiter.version>5.10.2</junit.jupiter.version>
+    </properties>
+
+    <dependencies>
+        <!-- JUnit 5 Jupiter API & Engine -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>${junit.jupiter.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>${junit.jupiter.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Maven Compiler Plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <release>17</release>
+                </configuration>
+            </plugin>
+
+            <!-- Maven Surefire Plugin for running tests -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.1.2</version>
+            </plugin>
+
+            <!-- Executable Jar Plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>com.pentastone.Main</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
+
+
+===== FILE: README.md =====
+# PENTASTONE: THE FIVE COSMIC STONES
+
+Game console RPG *turn-based* bertema kosmik yang dibangun menggunakan **Java 17** dengan prinsip **Pemrograman Berorientasi Objek (PBO / OOP)** dan manajemen *build* **Apache Maven**.
+
+---
+
+## 1. Latar Belakang
+
+### Jalur A: Pengguna dan Masalah
+1. **Target Pengguna**:
+   - **Mahasiswa & Pembelajar Pemrograman Berorientasi Objek (PBO)**: Membutuhkan studi kasus aplikasi interaktif yang mengimplementasikan pilar OOP (*Inheritance*, *Polymorphism*, *Encapsulation*, dan *Abstraction*) serta *unit testing* (JUnit 5) secara nyata dan terstruktur.
+   - **Penggemar Casual RPG & Retro Console Game**: Pemain yang menyukai permainan strategi berbasis giliran (*turn-based combat*) ringan yang dapat langsung dijalankan di terminal/konsol tanpa ketergantungan kartu grafis berat.
+2. **Permasalahan yang Dihadapi**:
+   - Banyak proyek latihan PBO hanya berupa operasi CRUD statis yang kurang menarik secara interaktif dan belum memperlihatkan interaksi antar-objek yang dinamis (seperti kalkulasi status, manajemen *state* pertarungan, dan sistem inventori).
+   - Pemain kasual sering menginginkan simulasi RPG taktis yang cepat, jelas aturan mainnya, serta menantang pengambilan keputusan (kapan harus menyerang, menggunakan *Special Skill* berbasis MP, memulihkan diri dengan *Item*, atau mundur dari pertarungan).
+3. **Solusi Melalui Pentastone**:
+   - **Pentastone** menghadirkan simulasi RPG konsol interaktif dengan arsitektur modular (`model` dan `engine`) yang memisahkan entitas data dan logika bisnis permainan, dilengkapi pengujian otomatis menggunakan JUnit 5.
+
+### Jalur B: Konsep dan Alur Permainan
+1. **Konsep & Premis Cerita**:
+   - Keseimbangan alam semesta berada di ambang kehancuran setelah **Lima Batu Kosmik Primordial (Pentastone)** direbut oleh lima *Guardian Boss* yang menguasai lima *Realm* berbeda.
+   - Pemain berperan sebagai **Cosmic Guardian** yang harus memilih satu dari tiga kelas pahlawan (*Aether Warrior*, *Chrono Mage*, atau *Void Assassin*), memperkuat karakter melalui pertarungan dan *level up*, serta menaklukkan kelima *Realm* untuk menyatukan kembali kelima **Pentastone** (*Power Stone*, *Space Stone*, *Reality Stone*, *Time Stone*, dan *Mind Stone*).
+2. **Alur Permainan (Game Flow)**:
+   - **Inisialisasi Karakter**: Pemain memasukkan nama karakter, memilih *Hero Class* (masing-masing memiliki distribusi atribut *HP*, *MP*, *Attack*, *Defense*, dan *Speed* yang unik), dan menerima bekal awal di *Inventory* (*3x Celestial Potion* dan *2x Ether Crystal*).
+   - **Kokpit Kosmik (Main Hub)**: Pemain memantau status ringkas Hero dan memilih 4 menu utama: (1) Jelajahi *Realm Kosmik*, (2) Periksa Status Detail & Koleksi *Pentastone*, (3) Buka *Inventory* & Konsumsi Item, atau (4) Keluar dari Game.
+   - **Eksplorasi & Pertempuran Turn-Based**: Pemain memilih salah satu dari 5 *Realm* yang belum ditaklukkan untuk menghadapi *Guardian Boss* penjaganya dalam pertarungan berbasis giliran hingga salah satu pihak kehabisan HP.
+   - **Progresi & Kondisi Akhir**: Setiap kemenangan memberikan *EXP* (memicu *Level Up* otomatis saat ambang *EXP* terpenuhi), menyerahkan *Cosmic Stone* yang memberikan *passive buff* permanen, serta menjatuhkan *loot* (*1x Celestial Potion*). Permainan berakhir dengan **Victory** saat kelima *Pentastone* terkumpul (`5/5`), atau **Game Over** apabila HP Hero turun mencapai `0`.
+
+---
+
+## 2. Daftar Fitur Aplikasi dan Mekanik Game
+
+### A. Fitur Utama Aplikasi
+1. **Sistem Pembuatan Karakter & Multi-Class (`Hero` & `HeroClass`)**:
+   - Mendukung kustomisasi nama *Hero* (default `"Nova"` jika dikosongkan) dan pemilihan 3 kelas dengan gaya bermain berbeda:
+     - **Aether Warrior (`WARRIOR`)**: HP `180`, MP `40`, Attack `28`, Defense `18`, Speed `12` â€” *tank/bruiser* dengan pertahanan tinggi.
+     - **Chrono Mage (`MAGE`)**: HP `120`, MP `120`, Attack `38`, Defense `8`, Speed `14` â€” *burst damage dealer* dengan kapasitas MP besar.
+     - **Void Assassin (`ASSASSIN`)**: HP `140`, MP `60`, Attack `34`, Defense `12`, Speed `22` â€” *agile striker* dengan peluang *critical multiplier* tinggi.
+2. **Eksplorasi 5 Realm Primordial (`RealmService`)**:
+   - Menyediakan 5 dunia dengan tingkat kesulitan bertingkat dan penjaga unik:
+     1. *Nebula of Destruction* â€” **Kragor the Obliterator** (Menjaga *Power Stone*)
+     2. *Dimensional Rift* â€” **Vortex Void-Strider** (Menjaga *Space Stone*)
+     3. *Mirage Citadel* â€” **Malakor the Mirage Lord** (Menjaga *Reality Stone*)
+     4. *Chronos Sanctuary* â€” **Aeon Chrono-Sentinel** (Menjaga *Time Stone*)
+     5. *Sanctum of the Astral Mind* â€” **Xylar the Thought Devourer** (Menjaga *Mind Stone*)
+3. **Manajemen Kantong Dimensi / Inventory (`Inventory` & `Item`)**:
+   - Penyimpanan berbasis `Map<Item, Integer>` yang mendukung *item stacking* (penumpukan jumlah item) dan konsumsi baik di luar maupun di dalam pertarungan (*Health Potion*, *Mana Potion*, dan *Elixir*).
+4. **Pemantauan Status & Koleksi Real-Time**:
+   - Menampilkan statistik lengkap (*Level*, *EXP/NextLevelExp*, *HP*, *MP*, *Total Attack*, *Defense*, *Speed*) beserta daftar batu kosmik yang sudah dikumpulkan dan deskripsi kekuatannya.
+
+### B. Mekanik Game (Combat & Progression Mechanics)
+1. **Kalkulasi Serangan & Mitigasi Pertahanan**:
+   - Setiap serangan dikurangi oleh separuh nilai pertahanan target dengan batas minimal 1 kerusakan:
+     `actualDamage = Math.max(1, damage - (defense / 2))`
+2. **Mekanik Special Skill Berbasis Kelas**:
+   - **Warrior**: Konsumsi `20 MP`, menghasilkan `2x` total *Attack Damage*.
+   - **Mage**: Konsumsi `35 MP`, menghasilkan `3x` total *Attack Damage*.
+   - **Assassin**: Konsumsi `25 MP`, memiliki peluang `50%` menghasilkan `4x` *Attack Damage* (*Critical Strike*) atau `2x` *Attack Damage*.
+3. **Mekanik Sinergi & Buff Pentastone (`CosmicStone`)**:
+   - Setiap *Pentastone* yang berhasil direbut langsung memberikan **Passive Stat Buff** permanen (`+20 Max HP`, `+20 Current HP`, `+5 Base Attack`, `+3 Defense`) serta **Stone Attack Bonus** tambahan sebesar `+6 Attack Damage` per batu yang dimiliki saat menyerang.
+4. **Sistem Leveling Eksponensial**:
+   - Ambang batas *EXP* awal adalah `100 EXP` dan meningkat `1.5x` setiap naik level. Saat *Level Up*, Hero mendapatkan peningkatan atribut (`+25 Max HP`, `+15 Max MP`, `+6 Base Attack`, `+4 Defense`, `+2 Speed`) serta pemulihan *Full HP* dan *Full MP*.
+
+---
+
+## 3. Business Process dan Aturan Main Game
+
+### A. Alur Proses Bisnis (Business Process)
+1. **Tahap Inisiasi (`Setup Phase`)**:
+   - Sistem memuat daftar 5 *Realm* beserta *Guardian Boss* dan *Pentastone* masing-masing melalui `RealmService`.
+   - Pengguna menginput nama dan memilih kelas Hero; sistem menginisialisasi objek `Hero` dan mengisi `Inventory` awal.
+2. **Tahap Siklus Menu Utama (`Main Loop Phase`)**:
+   - Sistem mengecek apakah `hero.isAlive()` bernilai `true` dan apakah jumlah `collectedStones` sudah mencapai `5`.
+   - Selama belum tamat dan Hero masih hidup, sistem menampilkan menu **Kokpit Kosmik** dan mengeksekusi pilihan pemain.
+3. **Tahap Resolusi Pertarungan (`Combat Resolution Phase`)**:
+   - Saat memasuki *Realm* yang belum ditaklukkan, sistem memulai siklus giliran (*turn loop*):
+     - **Giliran Pemain**: Pemain memilih salah satu dari 4 aksi (*Basic Attack*, *Special Skill*, *Use Potion*, atau *Flee*). Jika MP tidak cukup atau pengguna membatalkan pemilihan item, giliran tidak hangus (`turnUsed = false`).
+     - **Giliran Musuh**: Jika aksi pemain valid (`turnUsed = true`) dan musuh masih hidup, *Guardian Boss* membalas dengan serangan (`baseAttack + random(0..4)`).
+   - Jika musuh kalah (`!enemy.isAlive()`), sistem memberikan *EXP*, memproses *Level Up* bila memenuhi syarat, menyerahkan *Pentastone* ke koleksi Hero, dan menambahkan hadiah *1x Celestial Potion*.
+
+### B. Aturan Main Game (Game Rules)
+1. **Aturan Tantangan Realm**:
+   - Setiap *Realm* hanya dapat ditaklukkan **satu kali**. *Realm* yang batunya sudah direbut ditandai `[BATU TELAH DIDAPATKAN]` dan tidak dapat dimasuki ulang.
+   - Pemain bebas menentukan urutan eksplorasi *Realm*, namun disarankan menaklukkan *Realm* secara berurutan (Realm 1 hingga Realm 5) karena statistik *Guardian Boss* meningkat secara progresif.
+2. **Aturan Pertarungan & Larangan Kabur dari Boss**:
+   - Aksi **Kabur (`Flee`)** akan selalu **gagal** saat menghadapi *Guardian Boss* (`enemy.isBoss() == true`), dan percobaan kabur yang gagal tetap menghabiskan giliran pemain sehingga Boss langsung menyerang balik. (Pada musuh non-boss, keberhasilan kabur ditentukan oleh syarat `hero.getSpeed() >= enemy.getSpeed()`).
+3. **Aturan Konsumsi Sumber Daya (MP & Item)**:
+   - Pemakaian *Special Skill* wajib memenuhi syarat `currentMp >= cost`.
+   - Pemakaian *Item* memulihkan HP/MP hingga batas maksimum (`maxHp` / `maxMp`) dan mengurangi stok item di `Inventory` sebanyak 1 unit.
+4. **Kondisi Menang (Victory) & Kalah (Game Over)**:
+   - **Kondisi Menang**: Terpenuhi secara otomatis di awal siklus menu utama ketika Hero berhasil mengumpulkan kelima batu kosmik (`collectedStones.size() == 5`).
+   - **Kondisi Kalah**: Terjadi seketika saat `currentHp` Hero menyentuh angka `0` (`alive = false`), yang langsung menghentikan permainan dengan layar *Game Over*.
+
+---
+
+## 4. Panduan Membuka & Menjalankan di IntelliJ IDEA
+
+1. **Ekstrak File ZIP**:
+   Ekstrak file `pentastone.zip` ke folder kerja di laptop Anda.
+2. **Buka di IntelliJ IDEA**:
+   - Buka IntelliJ IDEA -> Klik menu **File** > **Open...**
+   - Arahkan ke folder hasil ekstrak (`pentastone`), pilih file `pom.xml`, lalu klik **Open as Project**.
+3. **Menjalankan Unit Test (JUnit 5)**:
+   - Klik kanan folder `src/test/java` -> Pilih **Run 'All Tests'**.
+4. **Menjalankan Game (Main)**:
+   - Buka `src/main/java/com/pentastone/Main.java` lalu klik tombol **Run** (ikon panah hijau) di samping `public static void main(String[] args)`.
+
+---
+
+## 5. Menjalankan via Terminal / Command Prompt (CLI)
+
+```bash
+# Masuk ke folder project
+cd pentastone
+
+# Kompilasi dan jalankan Unit Test
+mvn clean test
+
+# Build executable JAR
+mvn package
+
+# Jalankan game
+java -jar target/pentastone-1.0.0.jar
+```
+
+---
+
+## 6. Struktur Modul Project Maven
+
+```
+pentastone/
+â”œâ”€â”€ pom.xml
+â”œâ”€â”€ README.md
+â”œâ”€â”€ UML_DIAGRAM.md
+â””â”€â”€ src/
+    â”œâ”€â”€ main/
+    â”‚   â””â”€â”€ java/
+    â”‚       â””â”€â”€ com/
+    â”‚           â””â”€â”€ pentastone/
+    â”‚               â”œâ”€â”€ Main.java
+    â”‚               â”œâ”€â”€ engine/
+    â”‚               â”‚   â”œâ”€â”€ BattleEngine.java
+    â”‚               â”‚   â”œâ”€â”€ GameEngine.java
+    â”‚               â”‚   â””â”€â”€ RealmService.java
+    â”‚               â””â”€â”€ model/
+    â”‚                   â”œâ”€â”€ Character.java
+    â”‚                   â”œâ”€â”€ CosmicStone.java
+    â”‚                   â”œâ”€â”€ CosmicStoneType.java
+    â”‚                   â”œâ”€â”€ Enemy.java
+    â”‚                   â”œâ”€â”€ Hero.java
+    â”‚                   â”œâ”€â”€ HeroClass.java
+    â”‚                   â”œâ”€â”€ Inventory.java
+    â”‚                   â””â”€â”€ Item.java
+    â””â”€â”€ test/
+        â””â”€â”€ java/
+            â””â”€â”€ com/
+                â””â”€â”€ pentastone/
+                    â”œâ”€â”€ BattleEngineTest.java
+                    â”œâ”€â”€ HeroTest.java
+                    â””â”€â”€ InventoryTest.java
+```
+
+
+
+===== FILE: UML_DIAGRAM.md =====
+# UML Class Diagram & Architecture
+
+```mermaid
+classDiagram
+    class Character {
+        <<abstract>>
+        #String name
+        #int maxHp
+        #int currentHp
+        #int maxMp
+        #int currentMp
+        #int baseAttack
+        #int defense
+        #int speed
+        #boolean alive
+        +calculateAttackDamage()* int
+        +takeDamage(int damage) void
+        +heal(int amount) void
+        +restoreMp(int amount) void
+        +consumeMp(int cost) boolean
+    }
+
+    class Hero {
+        -HeroClass heroClass
+        -int level
+        -int exp
+        -int nextLevelExp
+        -List~CosmicStone~ collectedStones
+        +calculateAttackDamage() int
+        +castSpecialSkill() int
+        +gainExp(int amount) void
+        +addStone(CosmicStone stone) void
+    }
+
+    class Enemy {
+        -int expReward
+        -CosmicStone guardedStone
+        -boolean isBoss
+        +calculateAttackDamage() int
+        +getGuardedStone() CosmicStone
+        +isBoss() boolean
+    }
+
+    class CosmicStone {
+        -CosmicStoneType type
+        -String guardianRealm
+        -boolean acquired
+        +getType() CosmicStoneType
+        +isAcquired() boolean
+        +setAcquired(boolean) void
+    }
+
+    class CosmicStoneType {
+        <<enumeration>>
+        POWER
+        SPACE
+        REALITY
+        TIME
+        MIND
+    }
+
+    class HeroClass {
+        <<enumeration>>
+        WARRIOR
+        MAGE
+        ASSASSIN
+    }
+
+    class Item {
+        -String name
+        -ItemType type
+        -int recoveryValue
+        +applyTo(Hero hero) void
+    }
+
+    class Inventory {
+        -Map~Item, Integer~ items
+        +addItem(Item item, int count) void
+        +useItem(Item item, Hero hero) boolean
+    }
+
+    class BattleEngine {
+        +executeHeroBasicAttack(Hero, Enemy) int
+        +executeHeroSpecialSkill(Hero, Enemy) int
+        +executeEnemyAttack(Enemy, Hero) int
+        +attemptFlee(Hero, Enemy) boolean
+    }
+
+    class RealmService {
+        -List~Realm~ realms
+        +getRealms() List~Realm~
+        +getRealm(int id) Realm
+    }
+
+    class GameEngine {
+        -Scanner scanner
+        -RealmService realmService
+        -BattleEngine battleEngine
+        -Hero hero
+        -Inventory inventory
+        +start() void
+    }
+
+    Character <|-- Hero
+    Character <|-- Enemy
+    Hero --> HeroClass
+    Hero *-- CosmicStone
+    Enemy --> CosmicStone
+    CosmicStone --> CosmicStoneType
+    Inventory o-- Item
+    GameEngine --> Hero
+    GameEngine --> BattleEngine
+    GameEngine --> RealmService
+    GameEngine --> Inventory
+```
+
+
+
+===== FILE: src\main\java\com\pentastone\Main.java =====
+package com.pentastone;
+
+import com.pentastone.engine.GameEngine;
+
+/**
+ * Entry point aplikasi konsol Pentastone: The Five Cosmic Stones.
+ */
+public class Main {
+    public static void main(String[] args) {
+        GameEngine engine = new GameEngine();
+        engine.start();
+    }
+}
+
+
+===== FILE: src\main\java\com\pentastone\engine\AssetLoader.java =====
+package com.pentastone.engine;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Optional;
+
+/**
+ * Utilitas pemuatan aset sumber daya dari classpath secara aman (null-safe).
+ * Aset gambar pada {@code src/main/resources/images/} disiapkan untuk integrasi GUI mendatang.
+ */
+public class AssetLoader {
+    public static final String TITLE_BACKGROUND_PATH = "/images/bg_title.jpeg";
+
+    /**
+     * Memeriksa apakah file resource tersedia pada classpath aplikasi.
+     *
+     * @param resourcePath path resource relatif terhadap classpath (contoh: {@code /images/bg_title.jpeg})
+     * @return {@code true} jika resource ditemukan dan dapat dibuka
+     */
+    public boolean resourceExists(String resourcePath) {
+        String normalized = normalizePath(resourcePath);
+        if (normalized == null) {
+            return false;
+        }
+        try (InputStream stream = getClass().getResourceAsStream(normalized)) {
+            return stream != null;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    /**
+     * Membaca seluruh byte dari resource pada classpath secara aman.
+     *
+     * @param resourcePath path resource pada classpath
+     * @return {@link Optional} berisi byte resource, atau {@link Optional#empty()} jika tidak ditemukan
+     */
+    public Optional<byte[]> loadResourceBytes(String resourcePath) {
+        String normalized = normalizePath(resourcePath);
+        if (normalized == null) {
+            return Optional.empty();
+        }
+        try (InputStream stream = getClass().getResourceAsStream(normalized)) {
+            if (stream == null) {
+                return Optional.empty();
+            }
+            return Optional.of(stream.readAllBytes());
+        } catch (IOException e) {
+            return Optional.empty();
+        }
+    }
+
+    private String normalizePath(String resourcePath) {
+        if (resourcePath == null || resourcePath.isBlank()) {
+            return null;
+        }
+        String trimmed = resourcePath.trim();
+        return trimmed.startsWith("/") ? trimmed : "/" + trimmed;
+    }
+}
+
+
+
+===== FILE: src\main\java\com\pentastone\engine\BattleEngine.java =====
+package com.pentastone.engine;
+
+import com.pentastone.model.Enemy;
+import com.pentastone.model.Hero;
+
+/**
+ * Logika turn-based combat antarsubjek tempur.
+ */
+public class BattleEngine {
+
+    public enum TurnAction {
+        ATTACK,
+        SPECIAL_SKILL,
+        USE_ITEM,
+        FLEE
+    }
+
+    public static class BattleResult {
+        private final boolean victory;
+        private final boolean fled;
+        private final int expEarned;
+
+        public BattleResult(boolean victory, boolean fled, int expEarned) {
+            this.victory = victory;
+            this.fled = fled;
+            this.expEarned = expEarned;
+        }
+
+        public boolean isVictory() { return victory; }
+        public boolean isFled() { return fled; }
+        public int getExpEarned() { return expEarned; }
+    }
+
+    public int executeHeroBasicAttack(Hero hero, Enemy enemy) {
+        if (hero == null || enemy == null || !hero.isAlive() || !enemy.isAlive()) {
+            return 0;
+        }
+        int rawDamage = Math.max(1, hero.calculateAttackDamage());
+        int actualDamage = Math.max(1, rawDamage - (enemy.getDefense() / 2));
+        enemy.takeDamage(rawDamage);
+        return actualDamage;
+    }
+
+    public int executeHeroSpecialSkill(Hero hero, Enemy enemy) {
+        if (hero == null || enemy == null || !hero.isAlive() || !enemy.isAlive()) {
+            return 0;
+        }
+        int rawDamage = hero.castSpecialSkill();
+        if (rawDamage <= 0) {
+            return rawDamage;
+        }
+        int actualDamage = Math.max(1, rawDamage - (enemy.getDefense() / 2));
+        enemy.takeDamage(rawDamage);
+        return actualDamage;
+    }
+
+    public int executeEnemyAttack(Enemy enemy, Hero hero) {
+        if (enemy == null || hero == null || !enemy.isAlive() || !hero.isAlive()) {
+            return 0;
+        }
+        int rawDamage = Math.max(1, enemy.calculateAttackDamage());
+        int actualDamage = Math.max(1, rawDamage - (hero.getDefense() / 2));
+        hero.takeDamage(rawDamage);
+        return actualDamage;
+    }
+
+    public boolean attemptFlee(Hero hero, Enemy enemy) {
+        if (hero == null || enemy == null || !hero.isAlive()) {
+            return false;
+        }
+        if (enemy.isBoss()) {
+            return false; // Tidak bisa kabur dari pertempuran Guardian Boss
+        }
+        return hero.getSpeed() >= enemy.getSpeed();
+    }
+}
+
+
+
+===== FILE: src\main\java\com\pentastone\engine\GameEngine.java =====
+package com.pentastone.engine;
+
+import com.pentastone.model.CosmicStone;
+import com.pentastone.model.Enemy;
+import com.pentastone.model.Hero;
+import com.pentastone.model.HeroClass;
+import com.pentastone.model.Inventory;
+import com.pentastone.model.Item;
+
+import java.io.PrintStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+/**
+ * Controller utama loop permainan console interaktif.
+ */
+public class GameEngine {
+    private final Scanner scanner;
+    private final PrintStream out;
+    private final RealmService realmService;
+    private final BattleEngine battleEngine;
+    private Hero hero;
+    private final Inventory inventory;
+
+    public GameEngine() {
+        this(new Scanner(System.in), System.out, new RealmService(), new BattleEngine());
+    }
+
+    public GameEngine(Scanner scanner, PrintStream out) {
+        this(scanner, out, new RealmService(), new BattleEngine());
+    }
+
+    public GameEngine(Scanner scanner, PrintStream out, RealmService realmService, BattleEngine battleEngine) {
+        this.scanner = scanner != null ? scanner : new Scanner(System.in);
+        this.out = out != null ? out : System.out;
+        this.realmService = realmService != null ? realmService : new RealmService();
+        this.battleEngine = battleEngine != null ? battleEngine : new BattleEngine();
+        this.inventory = new Inventory();
+    }
+
+    public Hero getHero() {
+        return hero;
+    }
+
+    public Inventory getInventory() {
+        return inventory;
+    }
+
+    public void resetGame() {
+        realmService.reset();
+        inventory.clear();
+        this.hero = null;
+    }
+
+    public void start() {
+        printBanner();
+        boolean playAgain = true;
+
+        while (playAgain) {
+            resetGame();
+            if (!setupCharacter()) {
+                return;
+            }
+            seedInventory();
+
+            boolean running = true;
+            while (running && hero.isAlive()) {
+                if (hero.getCollectedStones().size() == 5) {
+                    printVictoryCelebration();
+                    break;
+                }
+
+                printMainMenu();
+                String choice = readLineSafe();
+                if (choice == null) {
+                    return;
+                }
+
+                switch (choice) {
+                    case "1" -> exploreRealms();
+                    case "2" -> viewHeroStatus();
+                    case "3" -> openInventory();
+                    case "4" -> {
+                        out.println("\nTerima kasih telah menjelajahi semesta Pentastone!");
+                        running = false;
+                    }
+                    default -> out.println("Pilihan tidak valid. Silakan pilih 1-4.");
+                }
+            }
+
+            if (!hero.isAlive()) {
+                out.println("\n=== GAME OVER ===");
+                out.println("Jiwa kosmik Anda lenyap dalam kehampaan abadi...");
+                playAgain = promptReplay();
+            } else if (hero.getCollectedStones().size() == 5) {
+                playAgain = promptReplay();
+            } else {
+                playAgain = false;
+            }
+        }
+    }
+
+    private String readLineSafe() {
+        if (!scanner.hasNextLine()) {
+            return null;
+        }
+        return scanner.nextLine().trim();
+    }
+
+    private boolean promptReplay() {
+        out.print("Apakah Anda ingin bermain lagi? (y/n): ");
+        String answer = readLineSafe();
+        return answer != null && (answer.equalsIgnoreCase("y") || answer.equalsIgnoreCase("yes"));
+    }
+
+    private void printBanner() {
+        out.println("=============================================================");
+        out.println("       PENTASTONE: THE FIVE COSMIC STONES");
+        out.println("        Console RPG Berbasis Turn-Based (Java 17)");
+        out.println("=============================================================");
+    }
+
+    private boolean setupCharacter() {
+        out.print("Masukkan nama Cosmic Guardian Anda: ");
+        String name = readLineSafe();
+        if (name == null) {
+            return false;
+        }
+        if (name.isEmpty()) {
+            name = "Nova";
+        }
+
+        out.println("\nPilih Class Karakter:");
+        out.println("1. Aether Warrior (Daya tahan tinggi, tebasan fisik kuat)");
+        out.println("2. Chrono Mage    (Daya hancur sihir tinggi, MP besar)");
+        out.println("3. Void Assassin  (Sangat lincah, potensi critical damage)");
+
+        HeroClass selectedClass = null;
+        while (selectedClass == null) {
+            out.print("Pilihan (1-3): ");
+            String classChoice = readLineSafe();
+            if (classChoice == null) {
+                return false;
+            }
+            switch (classChoice) {
+                case "1" -> selectedClass = HeroClass.WARRIOR;
+                case "2" -> selectedClass = HeroClass.MAGE;
+                case "3" -> selectedClass = HeroClass.ASSASSIN;
+                default -> out.println("Pilihan kelas tidak valid. Silakan pilih 1-3.");
+            }
+        }
+
+        this.hero = new Hero(name, selectedClass);
+        out.printf("\nSelamat datang, %s [%s]! Takdir semesta ada di tanganmu.\n\n",
+                hero.getName(), hero.getHeroClass().getTitle());
+        return true;
+    }
+
+    private void seedInventory() {
+        inventory.addItem(new Item("Celestial Potion", Item.ItemType.HEALTH_POTION, 60), 3);
+        inventory.addItem(new Item("Ether Crystal", Item.ItemType.MANA_POTION, 40), 2);
+    }
+
+    private void printMainMenu() {
+        out.println("\n--- KOKPIT KOSMIK ---");
+        out.printf("Hero: %s | HP: %d/%d | MP: %d/%d | Stones: %d/5\n",
+                hero.getName(), hero.getCurrentHp(), hero.getMaxHp(),
+                hero.getCurrentMp(), hero.getMaxMp(), hero.getCollectedStones().size());
+        out.println("1. Jelajahi Realm Kosmik (Tantang Guardian)");
+        out.println("2. Periksa Status Hero & Koleksi Cosmic Stones");
+        out.println("3. Buka Inventory & Konsumsi Item");
+        out.println("4. Keluar dari Game");
+        out.print("Pilih aksi (1-4): ");
+    }
+
+    private void exploreRealms() {
+        out.println("\n--- DAFTAR REALM KOSMIK ---");
+        for (RealmService.Realm realm : realmService.getRealms()) {
+            boolean done = realm.isCleared();
+            out.printf("[%d] %s %s\n    %s | Guardian: %s\n",
+                    realm.getId(),
+                    realm.getName(),
+                    done ? "[BATU TELAH DIDAPATKAN]" : "[BELUM DIAMBIL]",
+                    realm.getDescription(),
+                    realm.getGuardianBoss().getName());
+        }
+        out.print("Pilih Realm tujuan (1-5) atau 0 untuk kembali: ");
+        String input = readLineSafe();
+        if (input == null) {
+            return;
+        }
+        try {
+            int realmId = Integer.parseInt(input);
+            if (realmId == 0) {
+                return;
+            }
+            RealmService.Realm selectedRealm = realmService.getRealm(realmId);
+            if (selectedRealm == null) {
+                out.println("Realm tidak ditemukan.");
+            } else if (!realmService.canEnterRealm(realmId)) {
+                out.println("Realm ini sudah ditaklukkan dan batunya telah Anda miliki!");
+            } else {
+                enterCombat(selectedRealm);
+            }
+        } catch (NumberFormatException e) {
+            out.println("Input tidak valid!");
+        }
+    }
+
+    private void enterCombat(RealmService.Realm realm) {
+        Enemy enemy = realm.getGuardianBoss();
+        out.println("\n=============================================================");
+        out.printf("PERTARUNGAN DIMULAI: Menghadapi %s (HP: %d)!\n", enemy.getName(), enemy.getCurrentHp());
+        out.println("=============================================================");
+
+        while (hero.isAlive() && enemy.isAlive()) {
+            out.printf("\n[%s: HP %d/%d, MP %d/%d]  VS  [%s: HP %d/%d]\n",
+                    hero.getName(), hero.getCurrentHp(), hero.getMaxHp(), hero.getCurrentMp(), hero.getMaxMp(),
+                    enemy.getName(), enemy.getCurrentHp(), enemy.getMaxHp());
+            out.println("1. Serangan Dasar (Basic Attack)");
+            out.println("2. Jurus Khusus (Special Skill)");
+            out.println("3. Gunakan Potion dari Inventory");
+            out.println("4. Mencoba Kabur");
+            out.print("Tindakan Anda: ");
+
+            String action = readLineSafe();
+            if (action == null) {
+                return;
+            }
+            boolean turnUsed = false;
+
+            switch (action) {
+                case "1" -> {
+                    int dmg = battleEngine.executeHeroBasicAttack(hero, enemy);
+                    out.printf(">> Anda menyerang %s dan menghasilkan %d kerusakan!\n", enemy.getName(), dmg);
+                    turnUsed = true;
+                }
+                case "2" -> {
+                    int skillDmg = battleEngine.executeHeroSpecialSkill(hero, enemy);
+                    if (skillDmg < 0) {
+                        out.println(">> MP tidak mencukupi untuk mengeluarkan Special Skill!");
+                    } else {
+                        out.printf(">> JURUS KOSMIK DILANCARKAN! Menghasilkan %d kerusakan dahsyat ke %s!\n", skillDmg, enemy.getName());
+                        turnUsed = true;
+                    }
+                }
+                case "3" -> {
+                    if (inventory.isEmpty()) {
+                        out.println(">> Inventory Anda kosong!");
+                    } else {
+                        Item chosen = selectItemFromInventory();
+                        if (chosen != null) {
+                            if (!chosen.canApplyTo(hero)) {
+                                out.println(">> HP/MP Anda sudah penuh! Item tidak digunakan.");
+                            } else if (inventory.useItem(chosen, hero)) {
+                                out.printf(">> Anda meminum %s! Status dipulihkan.\n", chosen.getName());
+                                turnUsed = true;
+                            }
+                        }
+                    }
+                }
+                case "4" -> {
+                    if (battleEngine.attemptFlee(hero, enemy)) {
+                        out.println(">> Anda berhasil meloloskan diri kembali ke kokpit!");
+                        return;
+                    } else {
+                        out.println(">> Gagal kabur! Guardian Boss mengunci ruang di sekitarmu!");
+                        turnUsed = true;
+                    }
+                }
+                default -> out.println("Pilihan tidak valid.");
+            }
+
+            // Giliran Musuh jika musuh masih hidup dan giliran pemain telah berjalan
+            if (turnUsed && enemy.isAlive()) {
+                int enemyDmg = battleEngine.executeEnemyAttack(enemy, hero);
+                out.printf("<< %s membalas menyerang! Anda terkena %d kerusakan!\n", enemy.getName(), enemyDmg);
+            }
+        }
+
+        if (!enemy.isAlive()) {
+            realmService.markRealmCleared(realm.getId());
+            out.printf("\nSELAMAT! Anda berhasil menaklukkan %s!\n", enemy.getName());
+            hero.gainExp(enemy.getExpReward());
+            out.printf("Memperoleh %d EXP! Level sekarang: %d\n", enemy.getExpReward(), hero.getLevel());
+
+            if (enemy.getGuardedStone() != null) {
+                hero.addStone(enemy.getGuardedStone());
+                out.printf("*** KOSMIK STONE DIPEROLEH: %s! Kekuatan Anda melonjak! ***\n",
+                        enemy.getGuardedStone().getType().getDisplayName());
+            }
+
+            // Drop consumable reward
+            inventory.addItem(new Item("Celestial Potion", Item.ItemType.HEALTH_POTION, 60), 1);
+            out.println("Mendapatkan rampasan: 1x Celestial Potion!");
+        }
+    }
+
+    private Item selectItemFromInventory() {
+        List<Item> items = new ArrayList<>(inventory.getItems().keySet());
+        out.println("Pilih item:");
+        for (int i = 0; i < items.size(); i++) {
+            Item it = items.get(i);
+            out.printf("%d. %s (Sisa: %d)\n", (i + 1), it.getName(), inventory.getItems().get(it));
+        }
+        out.print("Pilih nomor (atau 0 untuk batal): ");
+        String input = readLineSafe();
+        if (input == null) {
+            return null;
+        }
+        try {
+            int sel = Integer.parseInt(input);
+            if (sel > 0 && sel <= items.size()) {
+                return items.get(sel - 1);
+            }
+            if (sel != 0) {
+                out.println("Pilihan tidak valid.");
+            }
+        } catch (NumberFormatException ignored) {
+            out.println("Input tidak valid!");
+        }
+        return null;
+    }
+
+    private void viewHeroStatus() {
+        out.println("\n=== STATUS DETAIL KOSMIK HERO ===");
+        out.printf("Nama    : %s (%s)\n", hero.getName(), hero.getHeroClass().getTitle());
+        out.printf("Level   : %d (EXP: %d/%d)\n", hero.getLevel(), hero.getExp(), hero.getNextLevelExp());
+        out.printf("HP      : %d/%d\n", hero.getCurrentHp(), hero.getMaxHp());
+        out.printf("MP      : %d/%d\n", hero.getCurrentMp(), hero.getMaxMp());
+        out.printf("Attack  : %d\n", hero.calculateAttackDamage());
+        out.printf("Defense : %d\n", hero.getDefense());
+        out.printf("Speed   : %d\n", hero.getSpeed());
+
+        out.println("\nKoleksi Cosmic Stones (" + hero.getCollectedStones().size() + "/5):");
+        if (hero.getCollectedStones().isEmpty()) {
+            out.println("  (Belum ada batu kosmik yang terkumpul)");
+        } else {
+            for (CosmicStone stone : hero.getCollectedStones()) {
+                out.printf("  * %s - %s\n", stone.getType().getDisplayName(), stone.getType().getDescription());
+            }
+        }
+    }
+
+    private void openInventory() {
+        out.println("\n=== KANTONG DIMENSI (INVENTORY) ===");
+        if (inventory.isEmpty()) {
+            out.println("Inventory Anda sedang kosong.");
+            return;
+        }
+
+        Item selected = selectItemFromInventory();
+        if (selected != null) {
+            if (!selected.canApplyTo(hero)) {
+                out.println("HP/MP Anda sudah penuh! Item tidak digunakan.");
+            } else if (inventory.useItem(selected, hero)) {
+                out.printf("Menggunakan %s! HP: %d/%d, MP: %d/%d\n",
+                        selected.getName(), hero.getCurrentHp(), hero.getMaxHp(), hero.getCurrentMp(), hero.getMaxMp());
+            }
+        }
+    }
+
+    private void printVictoryCelebration() {
+        out.println("\n=============================================================");
+        out.println("              KEMENANGAN KOSMIK PARIPURNA!");
+        out.println("=============================================================");
+        out.printf("Selamat %s! Anda telah mengumpulkan kelima Cosmic Stones:\n", hero.getName());
+        for (CosmicStone s : hero.getCollectedStones()) {
+            out.println("  - " + s.getType().getDisplayName());
+        }
+        out.println("\nKeseimbangan seluruh alam semesta telah dipulihkan dari kehancuran abadi!");
+        out.println("Nama Anda terukir selamanya dalam sejarah bintang-bintang.");
+        out.println("=============================================================\n");
+    }
+}
+
+
+
+===== FILE: src\main\java\com\pentastone\engine\RealmService.java =====
+package com.pentastone.engine;
+
+import com.pentastone.model.CosmicStone;
+import com.pentastone.model.CosmicStoneType;
+import com.pentastone.model.Enemy;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Menyediakan konfigurasi 5 alam semesta (Realms) tempat bersemayamnya Cosmic Stones.
+ */
+public class RealmService {
+
+    public static class Realm {
+        private final int id;
+        private final String name;
+        private final String description;
+        private final Enemy guardianBoss;
+        private final String backgroundImagePath;
+        private boolean cleared;
+
+        public Realm(int id, String name, String description, Enemy guardianBoss) {
+            this(id, name, description, guardianBoss, "/images/bg_realm_" + id + ".jpeg");
+        }
+
+        public Realm(int id, String name, String description, Enemy guardianBoss, String backgroundImagePath) {
+            this.id = id;
+            this.name = name;
+            this.description = description;
+            this.guardianBoss = guardianBoss;
+            this.backgroundImagePath = backgroundImagePath;
+            this.cleared = false;
+        }
+
+        public int getId() { return id; }
+        public String getName() { return name; }
+        public String getDescription() { return description; }
+        public Enemy getGuardianBoss() { return guardianBoss; }
+        public String getBackgroundImagePath() { return backgroundImagePath; }
+
+        public boolean isCleared() {
+            if (cleared) {
+                return true;
+            }
+            if (guardianBoss == null) {
+                return false;
+            }
+            return !guardianBoss.isAlive()
+                    || (guardianBoss.getGuardedStone() != null && guardianBoss.getGuardedStone().isAcquired());
+        }
+
+        void setCleared(boolean cleared) {
+            this.cleared = cleared;
+        }
+    }
+
+    private final List<Realm> realms;
+
+    public RealmService() {
+        this.realms = new ArrayList<>();
+        initializeRealms();
+    }
+
+    private void initializeRealms() {
+        // Realm 1: Power Stone
+        CosmicStone powerStone = new CosmicStone(CosmicStoneType.POWER, "Nebula of Destruction");
+        Enemy titan = new Enemy("Kragor the Obliterator", 120, 20, 22, 12, 10, 100, powerStone, true);
+        realms.add(new Realm(1, "Nebula of Destruction", "Gugusan bintang hancur yang membara oleh kobaran energi murni.", titan, "/images/bg_realm_1.jpeg"));
+
+        // Realm 2: Space Stone
+        CosmicStone spaceStone = new CosmicStone(CosmicStoneType.SPACE, "Dimensional Rift");
+        Enemy specter = new Enemy("Vortex Void-Strider", 140, 40, 26, 14, 25, 150, spaceStone, true);
+        realms.add(new Realm(2, "Dimensional Rift", "Ruang hampa di mana koordinat ruang dan gravitasi terdistorsi.", specter, "/images/bg_realm_2.jpeg"));
+
+        // Realm 3: Reality Stone
+        CosmicStone realityStone = new CosmicStone(CosmicStoneType.REALITY, "Mirage Citadel");
+        Enemy illusionist = new Enemy("Malakor the Mirage Lord", 160, 60, 30, 16, 18, 200, realityStone, true);
+        realms.add(new Realm(3, "Mirage Citadel", "Piramida kristal yang mengaburkan batas antara nyata dan halusinasi.", illusionist, "/images/bg_realm_3.jpeg"));
+
+        // Realm 4: Time Stone
+        CosmicStone timeStone = new CosmicStone(CosmicStoneType.TIME, "Chronos Sanctuary");
+        Enemy timeKeeper = new Enemy("Aeon Chrono-Sentinel", 190, 80, 35, 18, 20, 250, timeStone, true);
+        realms.add(new Realm(4, "Chronos Sanctuary", "Kuil kuno tempat detak detik semesta bergema tanpa henti.", timeKeeper, "/images/bg_realm_4.jpeg"));
+
+        // Realm 5: Mind Stone
+        CosmicStone mindStone = new CosmicStone(CosmicStoneType.MIND, "Sanctum of the Astral Mind");
+        Enemy psychicOverlord = new Enemy("Xylar the Thought Devourer", 230, 100, 40, 22, 22, 350, mindStone, true);
+        realms.add(new Realm(5, "Sanctum of the Astral Mind", "Puncak kosmis tertinggi, sumber kesadaran seluruh semesta raya.", psychicOverlord, "/images/bg_realm_5.jpeg"));
+    }
+
+    public List<Realm> getRealms() {
+        return List.copyOf(realms);
+    }
+
+    public Realm getRealm(int id) {
+        return realms.stream().filter(r -> r.getId() == id).findFirst().orElse(null);
+    }
+
+    public boolean canEnterRealm(int realmId) {
+        Realm realm = getRealm(realmId);
+        return realm != null && !realm.isCleared();
+    }
+
+    public boolean markRealmCleared(int realmId) {
+        Realm realm = getRealm(realmId);
+        if (realm == null) {
+            return false;
+        }
+        realm.setCleared(true);
+        return true;
+    }
+
+    public void reset() {
+        realms.clear();
+        initializeRealms();
+    }
+}
+
+
+
+===== FILE: src\main\java\com\pentastone\model\Character.java =====
+package com.pentastone.model;
+
+/**
+ * Base abstract class untuk seluruh entitas tempur di game.
+ */
+public abstract class Character {
+    protected String name;
+    protected int maxHp;
+    protected int currentHp;
+    protected int maxMp;
+    protected int currentMp;
+    protected int baseAttack;
+    protected int defense;
+    protected int speed;
+    protected boolean alive;
+
+    public Character(String name, int maxHp, int maxMp, int baseAttack, int defense, int speed) {
+        this.name = (name == null || name.isBlank()) ? "Unknown" : name;
+        this.maxHp = Math.max(1, maxHp);
+        this.currentHp = this.maxHp;
+        this.maxMp = Math.max(0, maxMp);
+        this.currentMp = this.maxMp;
+        this.baseAttack = Math.max(0, baseAttack);
+        this.defense = Math.max(0, defense);
+        this.speed = Math.max(0, speed);
+        this.alive = true;
+    }
+
+    public abstract int calculateAttackDamage();
+
+    public void takeDamage(int damage) {
+        if (!alive || damage <= 0) {
+            return;
+        }
+        int actualDamage = Math.max(1, damage - (defense / 2));
+        this.currentHp = Math.max(0, this.currentHp - actualDamage);
+        if (this.currentHp == 0) {
+            this.alive = false;
+        }
+    }
+
+    public void heal(int amount) {
+        if (!alive || amount <= 0) {
+            return;
+        }
+        this.currentHp = Math.min(this.maxHp, this.currentHp + amount);
+    }
+
+    public void restoreMp(int amount) {
+        if (!alive || amount <= 0) {
+            return;
+        }
+        this.currentMp = Math.min(this.maxMp, this.currentMp + amount);
+    }
+
+    public boolean consumeMp(int cost) {
+        if (!alive || cost < 0) {
+            return false;
+        }
+        if (this.currentMp >= cost) {
+            this.currentMp -= cost;
+            return true;
+        }
+        return false;
+    }
+
+    // Getters and Setters
+    public String getName() { return name; }
+    public int getMaxHp() { return maxHp; }
+    public int getCurrentHp() { return currentHp; }
+    public int getMaxMp() { return maxMp; }
+    public int getCurrentMp() { return currentMp; }
+    public int getBaseAttack() { return baseAttack; }
+    public int getDefense() { return defense; }
+    public int getSpeed() { return speed; }
+    public boolean isAlive() { return alive; }
+
+    public void setBaseAttack(int baseAttack) { this.baseAttack = Math.max(0, baseAttack); }
+    public void setDefense(int defense) { this.defense = Math.max(0, defense); }
+    public void setMaxHp(int maxHp) {
+        this.maxHp = Math.max(1, maxHp);
+        this.currentHp = Math.min(this.currentHp, this.maxHp);
+    }
+}
+
+
+
+===== FILE: src\main\java\com\pentastone\model\CosmicStone.java =====
+package com.pentastone.model;
+
+/**
+ * Objek batu kosmik yang dapat dikoleksi oleh Hero.
+ */
+public class CosmicStone {
+    private final CosmicStoneType type;
+    private final String guardianRealm;
+    private boolean acquired;
+
+    public CosmicStone(CosmicStoneType type, String guardianRealm) {
+        this.type = type;
+        this.guardianRealm = guardianRealm;
+        this.acquired = false;
+    }
+
+    public CosmicStoneType getType() {
+        return type;
+    }
+
+    public String getGuardianRealm() {
+        return guardianRealm;
+    }
+
+    public boolean isAcquired() {
+        return acquired;
+    }
+
+    public void setAcquired(boolean acquired) {
+        this.acquired = acquired;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("[%s] Stone - Realm: %s (Status: %s)", 
+            type.getDisplayName(), guardianRealm, acquired ? "TERKUMPUL" : "BELUM DIAMBIL");
+    }
+}
+
+
+
+===== FILE: src\main\java\com\pentastone\model\CosmicStoneType.java =====
+package com.pentastone.model;
+
+/**
+ * Representasi dari lima batu kosmik primordial.
+ */
+public enum CosmicStoneType {
+    POWER("Power Stone", "Meningkatkan daya serang fisik dan magic secara masif", "/images/stone1.jpeg"),
+    SPACE("Space Stone", "Meningkatkan kelincahan, akurasi, dan manipulasi ruang", "/images/stone2.jpeg"),
+    REALITY("Reality Stone", "Mengubah realitas, memberikan regenerasi dan manipulasi HP", "/images/stone3.jpeg"),
+    TIME("Time Stone", "Memanipulasi aliran waktu, memungkinkan aksi ganda dan pengurangan cooldown", "/images/stone4.jpeg"),
+    MIND("Mind Stone", "Memperluas kapasitas energi mental/MP dan daya tahan status", "/images/stone5.jpeg");
+
+    private final String displayName;
+    private final String description;
+    private final String imageResourcePath;
+
+    CosmicStoneType(String displayName, String description, String imageResourcePath) {
+        this.displayName = displayName;
+        this.description = description;
+        this.imageResourcePath = imageResourcePath;
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getImageResourcePath() {
+        return imageResourcePath;
+    }
+}
+
+
+
+===== FILE: src\main\java\com\pentastone\model\Enemy.java =====
+package com.pentastone.model;
+
+/**
+ * Musuh atau Boss yang menjaga Cosmic Stone.
+ */
+public class Enemy extends Character {
+    private final int expReward;
+    private final CosmicStone guardedStone;
+    private final boolean isBoss;
+
+    public Enemy(String name, int maxHp, int maxMp, int baseAttack, int defense, int speed, 
+                 int expReward, CosmicStone guardedStone, boolean isBoss) {
+        super(name, maxHp, maxMp, baseAttack, defense, speed);
+        this.expReward = expReward;
+        this.guardedStone = guardedStone;
+        this.isBoss = isBoss;
+    }
+
+    @Override
+    public int calculateAttackDamage() {
+        return baseAttack + (int)(Math.random() * 5);
+    }
+
+    public int getExpReward() { return expReward; }
+    public CosmicStone getGuardedStone() { return guardedStone; }
+    public boolean isBoss() { return isBoss; }
+}
+
+
+
+===== FILE: src\main\java\com\pentastone\model\Hero.java =====
+package com.pentastone.model;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * Karakter utama pemain yang mengumpulkan Cosmic Stones.
+ */
+public class Hero extends Character {
+    private final HeroClass heroClass;
+    private int level;
+    private int exp;
+    private int nextLevelExp;
+    private final List<CosmicStone> collectedStones;
+
+    public Hero(String name, HeroClass heroClass) {
+        super(name, getInitialHp(Objects.requireNonNull(heroClass, "heroClass must not be null")),
+              getInitialMp(heroClass), getInitialAtk(heroClass), getInitialDef(heroClass), getInitialSpd(heroClass));
+        this.heroClass = heroClass;
+        this.level = 1;
+        this.exp = 0;
+        this.nextLevelExp = 100;
+        this.collectedStones = new ArrayList<>();
+    }
+
+    private static int getInitialHp(HeroClass heroClass) {
+        return switch (heroClass) {
+            case WARRIOR -> 180;
+            case MAGE -> 120;
+            case ASSASSIN -> 140;
+        };
+    }
+
+    private static int getInitialMp(HeroClass heroClass) {
+        return switch (heroClass) {
+            case WARRIOR -> 40;
+            case MAGE -> 120;
+            case ASSASSIN -> 60;
+        };
+    }
+
+    private static int getInitialAtk(HeroClass heroClass) {
+        return switch (heroClass) {
+            case WARRIOR -> 28;
+            case MAGE -> 38;
+            case ASSASSIN -> 34;
+        };
+    }
+
+    private static int getInitialDef(HeroClass heroClass) {
+        return switch (heroClass) {
+            case WARRIOR -> 18;
+            case MAGE -> 8;
+            case ASSASSIN -> 12;
+        };
+    }
+
+    private static int getInitialSpd(HeroClass heroClass) {
+        return switch (heroClass) {
+            case WARRIOR -> 12;
+            case MAGE -> 14;
+            case ASSASSIN -> 22;
+        };
+    }
+
+    @Override
+    public int calculateAttackDamage() {
+        int stoneBonus = collectedStones.size() * 6;
+        return baseAttack + stoneBonus;
+    }
+
+    public int castSpecialSkill() {
+        if (!alive) {
+            return -1;
+        }
+        int cost = switch (heroClass) {
+            case WARRIOR -> 20;
+            case MAGE -> 35;
+            case ASSASSIN -> 25;
+        };
+
+        if (!consumeMp(cost)) {
+            return -1; // Not enough MP
+        }
+
+        int multiplier = switch (heroClass) {
+            case WARRIOR -> 2;
+            case MAGE -> 3;
+            case ASSASSIN -> (Math.random() < 0.5 ? 4 : 2);
+        };
+
+        return (calculateAttackDamage() * multiplier);
+    }
+
+    public void gainExp(int amount) {
+        if (!alive || amount <= 0) {
+            return;
+        }
+        this.exp += amount;
+        while (this.exp >= this.nextLevelExp) {
+            levelUp();
+        }
+    }
+
+    private void levelUp() {
+        this.exp -= this.nextLevelExp;
+        this.level++;
+        this.nextLevelExp = Math.max(1, (int) (this.nextLevelExp * 1.5));
+
+        this.maxHp += 25;
+        this.maxMp += 15;
+        this.baseAttack += 6;
+        this.defense += 4;
+        this.speed += 2;
+        this.currentHp = this.maxHp;
+        this.currentMp = this.maxMp;
+    }
+
+    public void addStone(CosmicStone stone) {
+        if (stone == null) {
+            return;
+        }
+        boolean alreadyHasType = collectedStones.stream()
+                .anyMatch(s -> s.getType() == stone.getType());
+        if (!alreadyHasType) {
+            stone.setAcquired(true);
+            collectedStones.add(stone);
+            // Passive buff saat memperoleh batu
+            this.maxHp += 20;
+            this.currentHp = Math.min(this.maxHp, this.currentHp + 20);
+            this.baseAttack += 5;
+            this.defense += 3;
+        }
+    }
+
+    public HeroClass getHeroClass() { return heroClass; }
+    public int getLevel() { return level; }
+    public int getExp() { return exp; }
+    public int getNextLevelExp() { return nextLevelExp; }
+    public List<CosmicStone> getCollectedStones() { return Collections.unmodifiableList(collectedStones); }
+}
+
+
+
+===== FILE: src\main\java\com\pentastone\model\HeroClass.java =====
+package com.pentastone.model;
+
+public enum HeroClass {
+    WARRIOR("Aether Warrior", "Ahli pedang kosmik dengan pertahanan dan tebasan dahsyat", "/images/hero_warrior.jpeg"),
+    MAGE("Chrono Mage", "Penguasa sihir ruang-waktu dan peledak partikel", "/images/hero_mage.jpeg"),
+    ASSASSIN("Void Assassin", "Pembunuh bayangan dengan kecepatan dan serangan kritikal mematikan", "/images/hero_rogue.jpeg");
+
+    private final String title;
+    private final String description;
+    private final String imageResourcePath;
+
+    HeroClass(String title, String description, String imageResourcePath) {
+        this.title = title;
+        this.description = description;
+        this.imageResourcePath = imageResourcePath;
+    }
+
+    public String getTitle() { return title; }
+    public String getDescription() { return description; }
+    public String getImageResourcePath() { return imageResourcePath; }
+}
+
+
+
+===== FILE: src\main\java\com\pentastone\model\Inventory.java =====
+package com.pentastone.model;
+
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * Menyimpan persediaan item consumable pemain.
+ */
+public class Inventory {
+    private final Map<Item, Integer> items = new LinkedHashMap<>();
+
+    public void addItem(Item item, int count) {
+        if (item == null || count <= 0) {
+            return;
+        }
+        items.put(item, items.getOrDefault(item, 0) + count);
+    }
+
+    public boolean useItem(Item item, Hero hero) {
+        if (item == null || hero == null || !hero.isAlive()) {
+            return false;
+        }
+        int count = items.getOrDefault(item, 0);
+        if (count > 0) {
+            item.applyTo(hero);
+            if (count == 1) {
+                items.remove(item);
+            } else {
+                items.put(item, count - 1);
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public Map<Item, Integer> getItems() {
+        return Collections.unmodifiableMap(new LinkedHashMap<>(items));
+    }
+
+    public boolean isEmpty() {
+        return items.isEmpty();
+    }
+
+    public void clear() {
+        items.clear();
+    }
+}
+
+
+
+===== FILE: src\main\java\com\pentastone\model\Item.java =====
+package com.pentastone.model;
+
+import java.util.Objects;
+
+public class Item {
+    public enum ItemType { HEALTH_POTION, MANA_POTION, ELIXIR }
+
+    private final String name;
+    private final ItemType type;
+    private final int recoveryValue;
+
+    public Item(String name, ItemType type, int recoveryValue) {
+        this.name = name;
+        this.type = type;
+        this.recoveryValue = recoveryValue;
+    }
+
+    public boolean canApplyTo(Hero hero) {
+        if (hero == null || !hero.isAlive()) {
+            return false;
+        }
+        return switch (type) {
+            case HEALTH_POTION -> hero.getCurrentHp() < hero.getMaxHp();
+            case MANA_POTION -> hero.getCurrentMp() < hero.getMaxMp();
+            case ELIXIR -> hero.getCurrentHp() < hero.getMaxHp() || hero.getCurrentMp() < hero.getMaxMp();
+        };
+    }
+
+    public void applyTo(Hero hero) {
+        if (hero == null || !hero.isAlive()) {
+            return;
+        }
+        switch (type) {
+            case HEALTH_POTION -> hero.heal(recoveryValue);
+            case MANA_POTION -> hero.restoreMp(recoveryValue);
+            case ELIXIR -> {
+                hero.heal(recoveryValue);
+                hero.restoreMp(recoveryValue);
+            }
+        }
+    }
+
+    public String getName() { return name; }
+    public ItemType getType() { return type; }
+    public int getRecoveryValue() { return recoveryValue; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Item item)) return false;
+        return recoveryValue == item.recoveryValue
+                && Objects.equals(name, item.name)
+                && type == item.type;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, type, recoveryValue);
+    }
+
+    @Override
+    public String toString() {
+        return name + " (" + type + " +" + recoveryValue + ")";
+    }
+}
+
+
+
+===== FILE: src\test\java\com\pentastone\BattleEngineTest.java =====
+package com.pentastone;
+
+import com.pentastone.engine.BattleEngine;
+import com.pentastone.model.CosmicStone;
+import com.pentastone.model.CosmicStoneType;
+import com.pentastone.model.Enemy;
+import com.pentastone.model.Hero;
+import com.pentastone.model.HeroClass;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class BattleEngineTest {
+
+    private BattleEngine engine;
+    private Hero hero;
+    private Enemy enemy;
+
+    @BeforeEach
+    public void setup() {
+        engine = new BattleEngine();
+        hero = new Hero("Kaelen", HeroClass.MAGE);
+        CosmicStone stone = new CosmicStone(CosmicStoneType.POWER, "Test Realm");
+        enemy = new Enemy("Test Golem", 100, 20, 20, 10, 5, 50, stone, false);
+    }
+
+    @Test
+    @DisplayName("Hero basic attack reduces enemy HP by actual post-defense damage")
+    public void testBasicAttack() {
+        int hpBefore = enemy.getCurrentHp();
+        int dmg = engine.executeHeroBasicAttack(hero, enemy);
+
+        assertTrue(dmg > 0);
+        assertEquals(hpBefore - dmg, enemy.getCurrentHp());
+    }
+
+    @Test
+    @DisplayName("Special skill consumes MP and deals actual post-defense damage")
+    public void testSpecialSkill() {
+        int hpBefore = enemy.getCurrentHp();
+        int mpBefore = hero.getCurrentMp();
+        int dmg = engine.executeHeroSpecialSkill(hero, enemy);
+
+        assertTrue(dmg > 0);
+        assertTrue(hero.getCurrentMp() < mpBefore);
+        assertEquals(Math.max(0, hpBefore - dmg), enemy.getCurrentHp());
+    }
+
+    @Test
+    @DisplayName("Special skill returns -1 when MP is insufficient")
+    public void testSpecialSkillInsufficientMp() {
+        hero.consumeMp(hero.getCurrentMp());
+        int hpBefore = enemy.getCurrentHp();
+        int dmg = engine.executeHeroSpecialSkill(hero, enemy);
+
+        assertEquals(-1, dmg);
+        assertEquals(hpBefore, enemy.getCurrentHp());
+    }
+
+    @Test
+    @DisplayName("Hero cannot flee from Boss enemies")
+    public void testCannotFleeFromBoss() {
+        Enemy boss = new Enemy("Boss Titan", 200, 50, 30, 20, 5, 200, null, true);
+        boolean fled = engine.attemptFlee(hero, boss);
+        assertFalse(fled, "Hero should not be able to flee from a boss");
+    }
+}
+
+
+
+===== FILE: src\test\java\com\pentastone\GameEngineTest.java =====
+package com.pentastone;
+
+import com.pentastone.engine.BattleEngine;
+import com.pentastone.engine.GameEngine;
+import com.pentastone.engine.RealmService;
+import com.pentastone.model.CosmicStone;
+import com.pentastone.model.CosmicStoneType;
+import com.pentastone.model.Enemy;
+import com.pentastone.model.HeroClass;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.io.StringReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Pengujian integrasi unit untuk {@link GameEngine} mencakup penanganan input tidak valid,
+ * pencegahan farming Realm yang sudah selesai, kondisi menang/kalah, serta alur reset/replay.
+ */
+public class GameEngineTest {
+
+    /**
+     * Stub RealmService deterministik untuk menguji kondisi Victory dan Game Over tanpa RNG.
+     */
+    private static class StubRealmService extends RealmService {
+        private final boolean lethalBossMode;
+        private List<Realm> stubRealms;
+
+        StubRealmService(boolean lethalBossMode) {
+            super();
+            this.lethalBossMode = lethalBossMode;
+            initStubRealms();
+        }
+
+        private void initStubRealms() {
+            stubRealms = new ArrayList<>();
+            CosmicStoneType[] types = CosmicStoneType.values();
+            for (int i = 0; i < types.length; i++) {
+                int id = i + 1;
+                CosmicStone stone = new CosmicStone(types[i], "Stub Realm " + id);
+                int hp = lethalBossMode ? 500 : 10;
+                int atk = lethalBossMode ? 999 : 1;
+                Enemy boss = new Enemy("Stub Boss " + id, hp, 10, atk, 0, 5, 50, stone, true);
+                stubRealms.add(new Realm(id, "Stub Realm " + id, "Test realm", boss, "/images/bg_realm_" + id + ".jpeg"));
+            }
+        }
+
+        @Override
+        public List<Realm> getRealms() {
+            return List.copyOf(stubRealms);
+        }
+
+        @Override
+        public Realm getRealm(int id) {
+            return stubRealms.stream().filter(r -> r.getId() == id).findFirst().orElse(null);
+        }
+
+        @Override
+        public void reset() {
+            initStubRealms();
+        }
+    }
+
+    @Test
+    @DisplayName("Malformed inputs in setup, main menu, realm selection, and inventory never crash")
+    public void testMalformedInputsHandledGracefully() {
+        String scriptedInput = String.join("\n",
+                "",          // default name -> Nova
+                "9",         // invalid class
+                "abc",       // invalid class
+                "1",         // valid Warrior
+                "invalid",   // invalid main menu choice
+                "1",         // explore realms
+                "not_a_num", // malformed realm ID
+                "1",         // explore realms again
+                "99",        // out-of-range realm ID
+                "1",         // explore realms again
+                "0",         // return from realm menu
+                "3",         // open inventory
+                "xyz",       // invalid item selection
+                "3",         // open inventory
+                "99",        // out-of-range item selection
+                "4"          // exit
+        ) + "\n";
+
+        ByteArrayOutputStream outputBuffer = new ByteArrayOutputStream();
+        GameEngine engine = new GameEngine(
+                new Scanner(new StringReader(scriptedInput)),
+                new PrintStream(outputBuffer, true, StandardCharsets.UTF_8)
+        );
+
+        assertDoesNotThrow(engine::start);
+
+        String output = outputBuffer.toString(StandardCharsets.UTF_8);
+        assertEquals("Nova", engine.getHero().getName());
+        assertEquals(HeroClass.WARRIOR, engine.getHero().getHeroClass());
+        assertTrue(output.contains("Pilihan kelas tidak valid"));
+        assertTrue(output.contains("Pilihan tidak valid"));
+        assertTrue(output.contains("Input tidak valid"));
+        assertTrue(output.contains("Realm tidak ditemukan"));
+    }
+
+    @Test
+    @DisplayName("EOF on input stream exits cleanly without NoSuchElementException")
+    public void testEarlyEofExitsCleanly() {
+        String truncatedInput = "Astra\n2\n";
+        ByteArrayOutputStream outputBuffer = new ByteArrayOutputStream();
+        GameEngine engine = new GameEngine(
+                new Scanner(new StringReader(truncatedInput)),
+                new PrintStream(outputBuffer, true, StandardCharsets.UTF_8)
+        );
+
+        assertDoesNotThrow(engine::start);
+        assertEquals("Astra", engine.getHero().getName());
+        assertEquals(HeroClass.MAGE, engine.getHero().getHeroClass());
+    }
+
+    @Test
+    @DisplayName("Players cannot re-enter an already cleared realm to farm duplicate stones")
+    public void testCannotReenterClearedRealm() {
+        RealmService stubRealms = new StubRealmService(false);
+        String scriptedInput = String.join("\n",
+                "Orion",
+                "1",    // Warrior
+                "1",    // Explore realms
+                "1",    // Enter Realm 1
+                "1",    // Basic attack -> defeats 10 HP stub boss
+                "1",    // Explore realms again
+                "1",    // Attempt to re-enter cleared Realm 1
+                "4"     // Exit
+        ) + "\n";
+
+        ByteArrayOutputStream outputBuffer = new ByteArrayOutputStream();
+        GameEngine engine = new GameEngine(
+                new Scanner(new StringReader(scriptedInput)),
+                new PrintStream(outputBuffer, true, StandardCharsets.UTF_8),
+                stubRealms,
+                new BattleEngine()
+        );
+
+        engine.start();
+
+        String output = outputBuffer.toString(StandardCharsets.UTF_8);
+        assertTrue(output.contains("Realm ini sudah ditaklukkan"));
+        assertEquals(1, engine.getHero().getCollectedStones().size());
+        // Initial 3 potions + 1 drop = 4 stacked under one key (alongside Ether Crystal = 2 unique items)
+        assertEquals(2, engine.getInventory().getItems().size());
+        int totalPotions = engine.getInventory().getItems().entrySet().stream()
+                .filter(e -> e.getKey().getName().equals("Celestial Potion"))
+                .mapToInt(java.util.Map.Entry::getValue)
+                .sum();
+        assertEquals(4, totalPotions);
+    }
+
+    @Test
+    @DisplayName("Collecting all 5 stones triggers Victory and replay resets all previous state")
+    public void testVictoryAndReplayResetsAllState() {
+        RealmService stubRealms = new StubRealmService(false);
+        String scriptedInput = String.join("\n",
+                "Lyra", "1",
+                "1", "1", "1",
+                "1", "2", "1",
+                "1", "3", "1",
+                "1", "4", "1",
+                "1", "5", "1",
+                "y",           // Replay after victory
+                "Kael", "3",   // New Assassin hero
+                "4"            // Exit
+        ) + "\n";
+
+        ByteArrayOutputStream outputBuffer = new ByteArrayOutputStream();
+        GameEngine engine = new GameEngine(
+                new Scanner(new StringReader(scriptedInput)),
+                new PrintStream(outputBuffer, true, StandardCharsets.UTF_8),
+                stubRealms,
+                new BattleEngine()
+        );
+
+        engine.start();
+
+        String output = outputBuffer.toString(StandardCharsets.UTF_8);
+        assertTrue(output.contains("KEMENANGAN KOSMIK PARIPURNA"));
+        assertEquals("Kael", engine.getHero().getName());
+        assertEquals(HeroClass.ASSASSIN, engine.getHero().getHeroClass());
+        assertEquals(0, engine.getHero().getCollectedStones().size());
+        for (RealmService.Realm realm : stubRealms.getRealms()) {
+            assertFalse(realm.isCleared());
+        }
+        int totalPotions = engine.getInventory().getItems().entrySet().stream()
+                .filter(e -> e.getKey().getName().equals("Celestial Potion"))
+                .mapToInt(java.util.Map.Entry::getValue)
+                .sum();
+        assertEquals(3, totalPotions);
+    }
+
+    @Test
+    @DisplayName("Hero defeat triggers Game Over cleanly")
+    public void testGameOverOnHeroDefeat() {
+        RealmService lethalRealms = new StubRealmService(true);
+        String scriptedInput = String.join("\n",
+                "Zane", "2", // Mage
+                "1", "1", "1", // Explore Realm 1 -> attack -> counter-attack kills Mage
+                "n"            // Decline replay
+        ) + "\n";
+
+        ByteArrayOutputStream outputBuffer = new ByteArrayOutputStream();
+        GameEngine engine = new GameEngine(
+                new Scanner(new StringReader(scriptedInput)),
+                new PrintStream(outputBuffer, true, StandardCharsets.UTF_8),
+                lethalRealms,
+                new BattleEngine()
+        );
+
+        engine.start();
+
+        String output = outputBuffer.toString(StandardCharsets.UTF_8);
+        assertFalse(engine.getHero().isAlive());
+        assertEquals(0, engine.getHero().getCurrentHp());
+        assertTrue(output.contains("GAME OVER"));
+    }
+
+    @Test
+    @DisplayName("Using potion at full HP/MP does not waste item")
+    public void testUsingPotionAtFullStatsDoesNotWasteItem() {
+        String scriptedInput = String.join("\n",
+                "Nova", "1", // Warrior at full HP/MP
+                "3",         // Open inventory
+                "1",         // Select first item (Celestial Potion)
+                "4"          // Exit
+        ) + "\n";
+
+        ByteArrayOutputStream outputBuffer = new ByteArrayOutputStream();
+        GameEngine engine = new GameEngine(
+                new Scanner(new StringReader(scriptedInput)),
+                new PrintStream(outputBuffer, true, StandardCharsets.UTF_8)
+        );
+
+        engine.start();
+
+        String output = outputBuffer.toString(StandardCharsets.UTF_8);
+        assertTrue(output.contains("sudah penuh"));
+        int totalPotions = engine.getInventory().getItems().entrySet().stream()
+                .filter(e -> e.getKey().getName().equals("Celestial Potion"))
+                .mapToInt(java.util.Map.Entry::getValue)
+                .sum();
+        assertEquals(3, totalPotions);
+    }
+}
+
+
+
+===== FILE: src\test\java\com\pentastone\HeroTest.java =====
+package com.pentastone;
+
+import com.pentastone.model.CosmicStone;
+import com.pentastone.model.CosmicStoneType;
+import com.pentastone.model.Hero;
+import com.pentastone.model.HeroClass;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class HeroTest {
+
+    private Hero warrior;
+
+    @BeforeEach
+    public void setup() {
+        warrior = new Hero("Valen", HeroClass.WARRIOR);
+    }
+
+    @Test
+    @DisplayName("Hero creation should correctly set initial stats based on class")
+    public void testHeroInitialization() {
+        assertEquals("Valen", warrior.getName());
+        assertEquals(HeroClass.WARRIOR, warrior.getHeroClass());
+        assertEquals(180, warrior.getMaxHp());
+        assertEquals(180, warrior.getCurrentHp());
+        assertTrue(warrior.isAlive());
+        assertEquals(0, warrior.getCollectedStones().size());
+    }
+
+    @Test
+    @DisplayName("Taking damage should reduce HP and handle defense calculation")
+    public void testTakeDamage() {
+        int initialHp = warrior.getCurrentHp();
+        warrior.takeDamage(40);
+        // Defense warrior = 18, damage taken = max(1, 40 - 9) = 31
+        assertEquals(initialHp - 31, warrior.getCurrentHp());
+        assertTrue(warrior.isAlive());
+    }
+
+    @Test
+    @DisplayName("Damage exceeding max HP should mark hero as not alive")
+    public void testHeroLethalDamage() {
+        warrior.takeDamage(500);
+        assertEquals(0, warrior.getCurrentHp());
+        assertFalse(warrior.isAlive());
+    }
+
+    @Test
+    @DisplayName("Gaining sufficient EXP should trigger levelUp and stat increases")
+    public void testLevelUp() {
+        int prevMaxHp = warrior.getMaxHp();
+        int prevAttack = warrior.getBaseAttack();
+
+        warrior.gainExp(120);
+
+        assertEquals(2, warrior.getLevel());
+        assertEquals(20, warrior.getExp()); // 120 - 100
+        assertTrue(warrior.getMaxHp() > prevMaxHp);
+        assertTrue(warrior.getBaseAttack() > prevAttack);
+    }
+
+    @Test
+    @DisplayName("Acquiring Cosmic Stones should provide buffs and store stone")
+    public void testAddCosmicStone() {
+        CosmicStone powerStone = new CosmicStone(CosmicStoneType.POWER, "Nebula");
+        int baseAtk = warrior.getBaseAttack();
+
+        warrior.addStone(powerStone);
+
+        assertEquals(1, warrior.getCollectedStones().size());
+        assertTrue(powerStone.isAcquired());
+        assertTrue(warrior.getBaseAttack() > baseAtk);
+    }
+}
+
+
+
+===== FILE: src\test\java\com\pentastone\InventoryTest.java =====
+package com.pentastone;
+
+import com.pentastone.model.Hero;
+import com.pentastone.model.HeroClass;
+import com.pentastone.model.Inventory;
+import com.pentastone.model.Item;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class InventoryTest {
+
+    @Test
+    @DisplayName("Inventory handles item stacking and consumption properly")
+    public void testInventoryOperations() {
+        Inventory inventory = new Inventory();
+        Hero hero = new Hero("Shade", HeroClass.ASSASSIN);
+        hero.takeDamage(50);
+
+        Item potion = new Item("Health Potion", Item.ItemType.HEALTH_POTION, 30);
+        inventory.addItem(potion, 2);
+
+        assertEquals(2, inventory.getItems().get(potion));
+
+        int hpBefore = hero.getCurrentHp();
+        boolean used = inventory.useItem(potion, hero);
+
+        assertTrue(used);
+        assertEquals(hpBefore + 30, hero.getCurrentHp());
+        assertEquals(1, inventory.getItems().get(potion));
+    }
+
+    @Test
+    @DisplayName("Item.canApplyTo returns false when target stat is already full and inventory preserves order")
+    public void testCanApplyToAndInsertionOrder() {
+        Hero hero = new Hero("Nova", HeroClass.WARRIOR);
+        Item hpPotion = new Item("Celestial Potion", Item.ItemType.HEALTH_POTION, 60);
+        Item mpPotion = new Item("Ether Crystal", Item.ItemType.MANA_POTION, 40);
+
+        assertFalse(hpPotion.canApplyTo(hero));
+        assertFalse(mpPotion.canApplyTo(hero));
+
+        Inventory inventory = new Inventory();
+        inventory.addItem(hpPotion, 1);
+        inventory.addItem(mpPotion, 1);
+        assertEquals(java.util.List.of(hpPotion, mpPotion),
+                new java.util.ArrayList<>(inventory.getItems().keySet()));
+    }
+}
+
+
+
+===== FILE: src\test\java\com\pentastone\RealmServiceTest.java =====
+package com.pentastone;
+
+import com.pentastone.engine.AssetLoader;
+import com.pentastone.engine.RealmService;
+import com.pentastone.model.CosmicStoneType;
+import com.pentastone.model.HeroClass;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Pengujian unit untuk {@link RealmService} dan {@link AssetLoader}, termasuk pencegahan
+ * re-entry Realm yang sudah ditaklukkan, reset state, serta validasi resource gambar.
+ */
+public class RealmServiceTest {
+
+    private RealmService realmService;
+
+    @BeforeEach
+    public void setup() {
+        realmService = new RealmService();
+    }
+
+    @Test
+    @DisplayName("RealmService initializes 5 realms with unique CosmicStone types")
+    public void testRealmsInitialization() {
+        List<RealmService.Realm> realms = realmService.getRealms();
+        assertEquals(5, realms.size());
+
+        Set<CosmicStoneType> stoneTypes = realms.stream()
+                .map(r -> r.getGuardianBoss().getGuardedStone().getType())
+                .collect(Collectors.toSet());
+        assertEquals(5, stoneTypes.size());
+    }
+
+    @Test
+    @DisplayName("getRealms returns unmodifiable defensive copy")
+    public void testGetRealmsEncapsulation() {
+        List<RealmService.Realm> realms = realmService.getRealms();
+        assertThrows(UnsupportedOperationException.class, realms::clear);
+    }
+
+    @Test
+    @DisplayName("Cleared realms cannot be re-entered until reset")
+    public void testClearedRealmCannotBeReentered() {
+        assertTrue(realmService.canEnterRealm(1));
+        assertTrue(realmService.markRealmCleared(1));
+        assertFalse(realmService.canEnterRealm(1));
+        assertTrue(realmService.getRealm(1).isCleared());
+
+        assertFalse(realmService.canEnterRealm(99));
+        assertFalse(realmService.markRealmCleared(99));
+    }
+
+    @Test
+    @DisplayName("Defeating boss or acquiring stone also marks realm cleared")
+    public void testRealmClearedViaBossOrStoneState() {
+        RealmService.Realm realm2 = realmService.getRealm(2);
+        assertNotNull(realm2);
+        assertFalse(realm2.isCleared());
+
+        realm2.getGuardianBoss().takeDamage(9999);
+        assertTrue(realm2.isCleared());
+        assertFalse(realmService.canEnterRealm(2));
+
+        RealmService.Realm realm3 = realmService.getRealm(3);
+        assertNotNull(realm3);
+        realm3.getGuardianBoss().getGuardedStone().setAcquired(true);
+        assertTrue(realm3.isCleared());
+        assertFalse(realmService.canEnterRealm(3));
+    }
+
+    @Test
+    @DisplayName("Reset restores all 5 realms, bosses, and stone acquisition flags")
+    public void testResetRestoresInitialState() {
+        realmService.markRealmCleared(1);
+        realmService.getRealm(2).getGuardianBoss().takeDamage(9999);
+        realmService.getRealm(3).getGuardianBoss().getGuardedStone().setAcquired(true);
+
+        realmService.reset();
+
+        for (RealmService.Realm realm : realmService.getRealms()) {
+            assertFalse(realm.isCleared());
+            assertTrue(realm.getGuardianBoss().isAlive());
+            assertEquals(realm.getGuardianBoss().getMaxHp(), realm.getGuardianBoss().getCurrentHp());
+            assertFalse(realm.getGuardianBoss().getGuardedStone().isAcquired());
+            assertTrue(realmService.canEnterRealm(realm.getId()));
+        }
+    }
+
+    @Test
+    @DisplayName("AssetLoader safely locates reserved image resources and guards missing paths")
+    public void testReservedImageResourcesExistAndNullSafe() {
+        AssetLoader loader = new AssetLoader();
+
+        assertTrue(loader.resourceExists(AssetLoader.TITLE_BACKGROUND_PATH));
+        for (HeroClass heroClass : HeroClass.values()) {
+            assertTrue(loader.resourceExists(heroClass.getImageResourcePath()),
+                    "Missing asset for " + heroClass);
+        }
+        for (CosmicStoneType stoneType : CosmicStoneType.values()) {
+            assertTrue(loader.resourceExists(stoneType.getImageResourcePath()),
+                    "Missing asset for " + stoneType);
+        }
+        for (RealmService.Realm realm : realmService.getRealms()) {
+            assertTrue(loader.resourceExists(realm.getBackgroundImagePath()),
+                    "Missing asset for realm " + realm.getId());
+        }
+
+        assertFalse(loader.resourceExists(null));
+        assertFalse(loader.resourceExists(" "));
+        assertFalse(loader.resourceExists("/images/does_not_exist.jpeg"));
+        assertTrue(loader.loadResourceBytes("/images/does_not_exist.jpeg").isEmpty());
+    }
+}
+
+
+
