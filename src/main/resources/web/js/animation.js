@@ -17,7 +17,7 @@
  *      WARRIOR: {
  *          availableStrips: {
  *              walk_forward: {
- *                  src: '/images/strips/warrior/walk_forward.png',
+ *                  src: '/images/strips/<hero>/walk_forward.png',
  *                  frames: 8,
  *                  frameDurationsMs: [85, 80, 75, 85, 85, 80, 75, 85],
  *                  loop: true,
@@ -25,7 +25,7 @@
  *                  footOffsetY: 0
  *              },
  *              heavy: {
- *                  src: '/images/strips/warrior/heavy.png',
+ *                  src: '/images/strips/<hero>/heavy.png',
  *                  frames: 9,
  *                  frameDurationsMs: [110, 95, 80, 40, 45, 50, 75, 85, 95],
  *                  loop: false,

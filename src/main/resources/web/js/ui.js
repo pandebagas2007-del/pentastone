@@ -4,6 +4,14 @@
  * - Intro Cutscene sinematik unik per karakter (letterbox, Ken Burns, typewriter)
  * - Peta Tata Surya dengan 5 planet hasil ekstrak circular yang mengorbit & berotasi mengelilingi Planet 6
  */
+const STONE_COLORS = Object.freeze({
+    POWER: '#ff6a2a',
+    SPACE: '#38bdf8',
+    REALITY: '#22c55e',
+    TIME: '#a855f7',
+    MIND: '#facc15'
+});
+
 const INTRO_STORIES = {
     WARRIOR: [
         {
@@ -892,20 +900,13 @@ export class UIManager {
             `Lv.${state.level} • HP ${Math.ceil(state.hp)}/${state.maxHp}${mpLabel} • ${state.difficulty}`;
         document.getElementById('map-hp-pot').textContent = state.potions.hp;
 
-        const stoneColors = {
-            POWER: '#ff6a2a',
-            SPACE: '#38bdf8',
-            REALITY: '#22c55e',
-            TIME: '#a855f7',
-            MIND: '#facc15'
-        };
         const stonesBar = document.getElementById('map-stones-bar');
         stonesBar.innerHTML = '';
         for (const st of config.stones) {
             const slot = document.createElement('button');
             slot.type = 'button';
             const acquired = state.collectedStones.includes(st.id);
-            const color = stoneColors[st.id] || '#ffd166';
+            const color = STONE_COLORS[st.id] || '#ffd166';
             const realm = config.realms?.find((r) => r.stoneId === st.id) || null;
             const stoneSprite = this.assets.getSprite(`title_stone_${st.id}`);
             const stoneSrc = stoneSprite ? stoneSprite.toDataURL('image/png') : st.image;
@@ -945,7 +946,7 @@ export class UIManager {
             const st = config.stones.find((s) => s.id === this.pinnedStoneId);
             if (st) {
                 const acquired = state.collectedStones.includes(st.id);
-                const color = stoneColors[st.id] || '#ffd166';
+                const color = STONE_COLORS[st.id] || '#ffd166';
                 const realm = config.realms?.find((r) => r.stoneId === st.id) || null;
                 const stoneSprite = this.assets.getSprite(`title_stone_${st.id}`);
                 const stoneSrc = stoneSprite ? stoneSprite.toDataURL('image/png') : st.image;

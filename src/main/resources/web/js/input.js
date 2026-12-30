@@ -23,7 +23,10 @@ export class DualInput {
         const battle = document.getElementById('screen-battle');
         if (!battle || !battle.classList.contains('active')) return false;
         const infoModal = document.getElementById('info-modal');
-        return !infoModal || infoModal.classList.contains('hidden');
+        if (infoModal && !infoModal.classList.contains('hidden')) return false;
+        const battleOverlay = document.getElementById('battle-overlay');
+        if (battleOverlay && !battleOverlay.classList.contains('hidden')) return false;
+        return true;
     }
 
     bindKeyboard() {
@@ -85,6 +88,7 @@ export class DualInput {
             };
 
             joyBase.addEventListener('touchstart', (e) => {
+                if (!this._isBattleInputActive()) return;
                 e.preventDefault();
                 if (this.joyTouchId === null && e.changedTouches.length > 0) {
                     const t = e.changedTouches[0];
@@ -94,6 +98,7 @@ export class DualInput {
             }, { passive: false });
 
             joyBase.addEventListener('touchmove', (e) => {
+                if (!this._isBattleInputActive()) return;
                 e.preventDefault();
                 for (const t of e.changedTouches) {
                     if (t.identifier === this.joyTouchId) {
@@ -119,6 +124,7 @@ export class DualInput {
         document.querySelectorAll('#touch-controls .touch-btn').forEach((btn) => {
             const action = btn.dataset.action;
             const press = (e) => {
+                if (!this._isBattleInputActive()) return;
                 if (e.type === 'mousedown' && e.button !== 0) return;
                 if (e.cancelable) e.preventDefault();
                 btn.classList.add('pressed');

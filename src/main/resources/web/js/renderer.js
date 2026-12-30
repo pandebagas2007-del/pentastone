@@ -576,7 +576,12 @@ export class ArenaRenderer {
         }
 
         if (f.isPlayer && f.heroClass === 'PALADIN' && f.paladinUltimateActive) {
-            this.drawPaladinUltimateFighter(ctx, f, this.assets.get('paladin_ultimate_sprite'), targetH, combat);
+            const paladinSprite = this.assets.get('paladin_ultimate_sprite');
+            if (paladinSprite) {
+                this.drawPaladinUltimateFighter(ctx, f, paladinSprite, targetH, combat);
+            } else if (sheet || strips) {
+                this.drawSheetAnimatedFighter(ctx, f, realmId, sheet, strips, targetH, combat);
+            }
         } else if (sheet || strips) {
             this.drawSheetAnimatedFighter(ctx, f, realmId, sheet, strips, targetH, combat);
         } else if (sprite) {
@@ -592,8 +597,8 @@ export class ArenaRenderer {
     }
 
     drawPaladinUltimateFighter(ctx, f, sprite, targetH, combat = null) {
-        if (!sprite) {
-            throw new Error('Paladin ultimate sprite is not loaded');
+        if (!sprite || !sprite.width || !sprite.height) {
+            return;
         }
         const drawW = targetH * sprite.width / sprite.height;
         ctx.translate(f.x, f.y);

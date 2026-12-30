@@ -229,5 +229,12 @@ public class WebServerTest {
         assertEquals(206, rangeResp.statusCode());
         assertEquals(32, rangeResp.body().length);
         assertTrue(rangeResp.headers().firstValue("Content-Range").orElse("").startsWith("bytes 0-31/"));
+
+        HttpResponse<String> methodNotAllowedResp = client.send(
+                HttpRequest.newBuilder(URI.create("http://localhost:" + server.getPort() + "/api/config"))
+                        .POST(HttpRequest.BodyPublishers.noBody()).build(),
+                HttpResponse.BodyHandlers.ofString()
+        );
+        assertEquals(405, methodNotAllowedResp.statusCode());
     }
 }

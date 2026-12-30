@@ -221,18 +221,18 @@ export class WebAssetLoader {
             }
         }
         if (!this.images.has('warrior_titan_ultimate')) {
-            throw new Error('Failed to load the Warrior Titan ultimate sprite');
+            console.warn('Warrior Titan ultimate sprite failed to load; using fallback special.');
         }
         if (!this.images.has('mage_meteor')) {
-            throw new Error('Failed to load the Mage meteor sprite');
+            console.warn('Mage meteor sprite failed to load; meteor skill disabled.');
         }
         const paladinUltimateSprite = this.images.get('paladin_ultimate_sprite');
         if (!paladinUltimateSprite || paladinUltimateSprite.width !== 272 || paladinUltimateSprite.height !== 288) {
-            throw new Error('Paladin ultimate sprite must be 272x288 pixels');
+            console.warn('Paladin ultimate sprite missing or unexpected dimensions; using fallback special.');
         }
         const fireballSheet = this.images.get('mage_fireball');
         if (!fireballSheet || fireballSheet.width % 4 !== 0 || fireballSheet.height % 4 !== 0) {
-            throw new Error('Mage fireball sprite must be a 4x4 frame atlas');
+            console.warn('Mage fireball sprite missing or invalid 4x4 grid.');
         }
 
         // Proses Hero portrait & Sprite Sheet
@@ -412,20 +412,58 @@ export class WebAssetLoader {
         return { frames, animations, baseHeight: visibleHeight || idleFrame.contentH };
     }
 
-    getVisibleFrameHeight(canvas) {
-        const { width, height } = canvas;
-        const pixels = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, width, height).data;
+    _findOpaqueBounds(data, width, height, alphaThreshold = 20) {
+        let minX = width;
         let minY = height;
+        let maxX = -1;
         let maxY = -1;
         for (let y = 0; y < height; y++) {
             for (let x = 0; x < width; x++) {
-                if (pixels[(y * width + x) * 4 + 3] > 20) {
-                    minY = Math.min(minY, y);
-                    maxY = Math.max(maxY, y);
+                if (data[(y * width + x) * 4 + 3] > alphaThreshold) {
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
                 }
             }
         }
-        return maxY >= minY ? maxY - minY + 1 : 0;
+        if (maxX <= minX || maxY <= minY) return null;
+        return { minX, minY, width: maxX - minX + 1, height: maxY - minY + 1 };
+    }
+
+    _cropCanvasToBounds(sourceCanvas, bounds) {
+        if (!bounds) return sourceCanvas;
+        const trimmed = document.createElement('canvas');
+        trimmed.width = bounds.width;
+        trimmed.height = bounds.height;
+        trimmed.getContext('2d').drawImage(
+            sourceCanvas,
+            bounds.minX, bounds.minY, bounds.width, bounds.height,
+            0, 0, bounds.width, bounds.height
+        );
+        return trimmed;
+    }
+
+    _toTrimmedCell(canvas, data, width, height, alphaThreshold = 24) {
+        const bounds = this._findOpaqueBounds(data, width, height, alphaThreshold);
+        if (!bounds) {
+            return { canvas, anchorX: width / 2, footY: height, contentW: width, contentH: height };
+        }
+        const trimmed = this._cropCanvasToBounds(canvas, bounds);
+        return {
+            canvas: trimmed,
+            anchorX: bounds.width / 2,
+            footY: bounds.height,
+            contentW: bounds.width,
+            contentH: bounds.height
+        };
+    }
+
+    getVisibleFrameHeight(canvas) {
+        const { width, height } = canvas;
+        const pixels = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, width, height).data;
+        const bounds = this._findOpaqueBounds(pixels, width, height, 20);
+        return bounds ? bounds.height : 0;
     }
 
     processGreenScreenCell(img, sx, sy, sw, sh) {
@@ -464,38 +502,7 @@ export class WebAssetLoader {
         }
 
         ctx.putImageData(imgData, 0, 0);
-
-        // Scan bounding box non-transparan untuk Auto-Center & Foot-Baseline Alignment
-        let minX = w, minY = h, maxX = -1, maxY = -1;
-        for (let y = 0; y < h; y++) {
-            for (let x = 0; x < w; x++) {
-                if (data[(y * w + x) * 4 + 3] > 24) {
-                    if (x < minX) minX = x;
-                    if (x > maxX) maxX = x;
-                    if (y < minY) minY = y;
-                    if (y > maxY) maxY = y;
-                }
-            }
-        }
-
-        if (maxX <= minX || maxY <= minY) {
-            return { canvas, anchorX: w / 2, footY: h, contentW: w, contentH: h };
-        }
-
-        const trimW = maxX - minX + 1;
-        const trimH = maxY - minY + 1;
-        const trimmed = document.createElement('canvas');
-        trimmed.width = trimW;
-        trimmed.height = trimH;
-        trimmed.getContext('2d').drawImage(canvas, minX, minY, trimW, trimH, 0, 0, trimW, trimH);
-
-        return {
-            canvas: trimmed,
-            anchorX: trimW / 2,
-            footY: trimH,
-            contentW: trimW,
-            contentH: trimH
-        };
+        return this._toTrimmedCell(canvas, data, w, h, 24);
     }
 
     extractCircularPlanet(img, u, v, rNorm) {
@@ -605,30 +612,7 @@ export class WebAssetLoader {
         }
 
         ctx.putImageData(imgData, 0, 0);
-
-        let minX = w, minY = h, maxX = -1, maxY = -1;
-        for (let y = 0; y < h; y++) {
-            for (let x = 0; x < w; x++) {
-                if (data[(y * w + x) * 4 + 3] > 20) {
-                    if (x < minX) minX = x;
-                    if (x > maxX) maxX = x;
-                    if (y < minY) minY = y;
-                    if (y > maxY) maxY = y;
-                }
-            }
-        }
-
-        if (maxX <= minX || maxY <= minY) {
-            return canvas;
-        }
-
-        const trimW = maxX - minX + 1;
-        const trimH = maxY - minY + 1;
-        const trimmed = document.createElement('canvas');
-        trimmed.width = trimW;
-        trimmed.height = trimH;
-        trimmed.getContext('2d').drawImage(canvas, minX, minY, trimW, trimH, 0, 0, trimW, trimH);
-        return trimmed;
+        return this._cropCanvasToBounds(canvas, this._findOpaqueBounds(data, w, h, 20));
     }
 
     /**
@@ -646,29 +630,7 @@ export class WebAssetLoader {
         ctx.drawImage(img, sx, sy, w, h, 0, 0, w, h);
 
         const data = ctx.getImageData(0, 0, w, h).data;
-        let minX = w, minY = h, maxX = -1, maxY = -1;
-        for (let y = 0; y < h; y++) {
-            for (let x = 0; x < w; x++) {
-                if (data[(y * w + x) * 4 + 3] > alphaThreshold) {
-                    if (x < minX) minX = x;
-                    if (x > maxX) maxX = x;
-                    if (y < minY) minY = y;
-                    if (y > maxY) maxY = y;
-                }
-            }
-        }
-
-        if (maxX <= minX || maxY <= minY) {
-            return canvas;
-        }
-
-        const trimW = maxX - minX + 1;
-        const trimH = maxY - minY + 1;
-        const trimmed = document.createElement('canvas');
-        trimmed.width = trimW;
-        trimmed.height = trimH;
-        trimmed.getContext('2d').drawImage(canvas, minX, minY, trimW, trimH, 0, 0, trimW, trimH);
-        return trimmed;
+        return this._cropCanvasToBounds(canvas, this._findOpaqueBounds(data, w, h, alphaThreshold));
     }
 
     /**
@@ -770,29 +732,7 @@ export class WebAssetLoader {
         }
 
         const finalData = ctx.getImageData(0, 0, w, h).data;
-        let minX = w, minY = h, maxX = -1, maxY = -1;
-        for (let y = 0; y < h; y++) {
-            for (let x = 0; x < w; x++) {
-                if (finalData[(y * w + x) * 4 + 3] > 20) {
-                    if (x < minX) minX = x;
-                    if (x > maxX) maxX = x;
-                    if (y < minY) minY = y;
-                    if (y > maxY) maxY = y;
-                }
-            }
-        }
-
-        if (maxX <= minX || maxY <= minY) {
-            return canvas;
-        }
-
-        const trimW = maxX - minX + 1;
-        const trimH = maxY - minY + 1;
-        const trimmed = document.createElement('canvas');
-        trimmed.width = trimW;
-        trimmed.height = trimH;
-        trimmed.getContext('2d').drawImage(canvas, minX, minY, trimW, trimH, 0, 0, trimW, trimH);
-        return trimmed;
+        return this._cropCanvasToBounds(canvas, this._findOpaqueBounds(finalData, w, h, 20));
     }
 
     get(key) {
@@ -982,34 +922,7 @@ export class WebAssetLoader {
             }
         }
         ctx.putImageData(imgData, 0, 0);
-
-        let minX = w, minY = h, maxX = -1, maxY = -1;
-        for (let y = 0; y < h; y++) {
-            for (let x = 0; x < w; x++) {
-                if (data[(y * w + x) * 4 + 3] > 24) {
-                    if (x < minX) minX = x;
-                    if (x > maxX) maxX = x;
-                    if (y < minY) minY = y;
-                    if (y > maxY) maxY = y;
-                }
-            }
-        }
-        if (maxX <= minX || maxY <= minY) {
-            return { canvas, anchorX: w / 2, footY: h, contentW: w, contentH: h };
-        }
-        const trimW = maxX - minX + 1;
-        const trimH = maxY - minY + 1;
-        const trimmed = document.createElement('canvas');
-        trimmed.width = trimW;
-        trimmed.height = trimH;
-        trimmed.getContext('2d').drawImage(canvas, minX, minY, trimW, trimH, 0, 0, trimW, trimH);
-        return {
-            canvas: trimmed,
-            anchorX: trimW / 2,
-            footY: trimH,
-            contentW: trimW,
-            contentH: trimH
-        };
+        return this._toTrimmedCell(canvas, data, w, h, 24);
     }
 
     /**
@@ -1023,33 +936,7 @@ export class WebAssetLoader {
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
 
         const data = ctx.getImageData(0, 0, sw, sh).data;
-        let minX = sw, minY = sh, maxX = -1, maxY = -1;
-        for (let y = 0; y < sh; y++) {
-            for (let x = 0; x < sw; x++) {
-                if (data[(y * sw + x) * 4 + 3] > 20) {
-                    if (x < minX) minX = x;
-                    if (x > maxX) maxX = x;
-                    if (y < minY) minY = y;
-                    if (y > maxY) maxY = y;
-                }
-            }
-        }
-        if (maxX <= minX || maxY <= minY) {
-            return { canvas, anchorX: sw / 2, footY: sh, contentW: sw, contentH: sh };
-        }
-        const trimW = maxX - minX + 1;
-        const trimH = maxY - minY + 1;
-        const trimmed = document.createElement('canvas');
-        trimmed.width = trimW;
-        trimmed.height = trimH;
-        trimmed.getContext('2d').drawImage(canvas, minX, minY, trimW, trimH, 0, 0, trimW, trimH);
-        return {
-            canvas: trimmed,
-            anchorX: trimW / 2,
-            footY: trimH,
-            contentW: trimW,
-            contentH: trimH
-        };
+        return this._toTrimmedCell(canvas, data, sw, sh, 20);
     }
 
     getSheet(key) {

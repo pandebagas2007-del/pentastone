@@ -334,6 +334,13 @@ export class Fighter {
     }
 
     update(dt, opponent) {
+        if (!Number.isFinite(dt) || dt < 0) dt = 0;
+        if (!Number.isFinite(this.hp)) this.hp = 0;
+        if (!Number.isFinite(this.mp)) this.mp = 0;
+        if (!Number.isFinite(this.vx)) this.vx = 0;
+        if (!Number.isFinite(this.vy)) this.vy = 0;
+        if (!Number.isFinite(this.x)) this.x = this.isPlayer ? 280 : (ARENA_WIDTH - 280);
+        if (!Number.isFinite(this.y)) this.y = GROUND_Y;
         this.animTime += dt;
         if (this.isPlayer && this.heroClass !== 'MAGE' && this.ultimateCooldown > 0) {
             this.ultimateCooldown = Math.max(0, this.ultimateCooldown - dt);

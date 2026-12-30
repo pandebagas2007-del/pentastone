@@ -6,7 +6,7 @@ const HIT = 1.25;
 const LAUNCH = 1.4;
 const LAND = 2.8;
 const END = 4.2;
-const FALL_DAMAGE = (320 - 80) * 1.5;
+export const PALADIN_FALL_DAMAGE = (320 - 80) * 1.5;
 
 const clamp01 = (value) => Math.max(0, Math.min(1, value));
 const segment = (time, start, end) => clamp01((time - start) / (end - start));
@@ -31,7 +31,6 @@ export function createPaladinUltimate(sprite) {
     let particles = [];
     let shakeTimer = 0;
     let shakeStrength = 0;
-    let fallDamageText = 0;
 
     const spawnBurst = (x, y, count, color, speed, upward = 0, gravity = 400) => {
         for (let i = 0; i < count; i++) {
@@ -82,7 +81,12 @@ export function createPaladinUltimate(sprite) {
             x = lerp(defenderStartX + direction * 80 * WORLD_SCALE, attackerStartX, recovery);
             rotation = -0.18 * (1 - segment(time, LAUNCH, 2));
         }
-        return { x, rotation, scaleX, scaleY };
+        return {
+            x: Math.max(54, Math.min(ARENA_WIDTH - 54, x)),
+            rotation,
+            scaleX,
+            scaleY
+        };
     };
 
     const enemyPose = () => {
@@ -164,7 +168,6 @@ export function createPaladinUltimate(sprite) {
             particles = [];
             shakeTimer = 0;
             shakeStrength = 0;
-            fallDamageText = 0;
             if (onAudio) onAudio('start');
 
             attacker.paladinUltimateActive = true;
@@ -197,12 +200,14 @@ export function createPaladinUltimate(sprite) {
                     attacker.vy = 0;
                 }
             }
-            if (defender && defender.state !== 'ko') {
+            if (defender) {
                 defender.paladinUltimateRotation = 0;
-                defender.state = 'hitstun';
-                defender.stateTimer = 0.45;
-                defender.vx = 0;
-                defender.vy = 0;
+                if (defender.state !== 'ko') {
+                    defender.state = 'hitstun';
+                    defender.stateTimer = 0.45;
+                    defender.vx = 0;
+                    defender.vy = 0;
+                }
             }
         },
         update(dt) {
@@ -273,7 +278,6 @@ export function createPaladinUltimate(sprite) {
                 spawnBurst(defender.x, GROUND_Y - 20, 30, '#ffd66b', 420 * WORLD_SCALE, 150 * WORLD_SCALE);
                 if (onAudio) onAudio('land');
                 triggerShake(28, 0.22);
-                fallDamageText = 0.8;
                 if (onImpact) onImpact();
                 triggerFreeze(0.15);
             });
@@ -296,7 +300,6 @@ export function createPaladinUltimate(sprite) {
                 );
             }
 
-            if (fallDamageText > 0) fallDamageText = Math.max(0, fallDamageText - dt);
             if (time >= END) {
                 time = -1;
                 attacker.paladinUltimateActive = false;
@@ -324,7 +327,7 @@ export function createPaladinUltimate(sprite) {
             const darkness = 0.18 * Math.max(0, Math.min(1, time / 0.25, (END - time) / 0.4));
             ctx.save();
             ctx.fillStyle = `rgba(28,25,48,${darkness})`;
-            ctx.fillRect(-50, -50, ARENA_WIDTH + 100, ARENA_HEIGHT + 100);
+            ctx.fillRect(-900, -450, ARENA_WIDTH + 1800, ARENA_HEIGHT + 900);
 
             if (time > PUSH && time < 0.85) {
                 const hero = heroPose();
@@ -382,15 +385,6 @@ export function createPaladinUltimate(sprite) {
                 }
             }
 
-            if (fallDamageText > 0 && defender) {
-                ctx.globalAlpha = Math.min(1, fallDamageText * 2);
-                ctx.shadowColor = '#000';
-                ctx.shadowBlur = 6;
-                ctx.textAlign = 'center';
-                ctx.font = 'bold 16px sans-serif';
-                ctx.fillStyle = '#ff5a4d';
-                ctx.fillText('FALL DAMAGE', defender.x, GROUND_Y - 100);
-            }
             ctx.restore();
         }
     };

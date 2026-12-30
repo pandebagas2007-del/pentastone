@@ -77,7 +77,7 @@ export function createWarriorUltimate(titanImage, scale = 0.72) {
             if (time < 0) return;
             ctx.save();
             ctx.fillStyle = `rgba(8,4,30,${0.6 * Math.min(1, time / 0.2, (duration - time) / 0.3)})`;
-            ctx.fillRect(-50, -50, ARENA_WIDTH + 100, ARENA_HEIGHT + 100);
+            ctx.fillRect(-900, -450, ARENA_WIDTH + 1800, ARENA_HEIGHT + 900);
 
             const appear = smooth(time / 0.6);
             const charge = smooth((time - 1) / 0.25);

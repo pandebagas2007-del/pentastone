@@ -118,7 +118,7 @@ export function createMageMeteor(image, size = 1) {
             if (time < 0) return;
             ctx.save();
             ctx.fillStyle = `rgba(10,2,30,${0.6 * Math.max(0, Math.min(1, time / 0.25, (duration - time) / 0.4))})`;
-            ctx.fillRect(-50, -50, ARENA_WIDTH + 100, ARENA_HEIGHT + 100);
+            ctx.fillRect(-900, -450, ARENA_WIDTH + 1800, ARENA_HEIGHT + 900);
             if (time < impactTime) {
                 const progress = Math.min(1, time / castDuration);
                 ctx.translate(targetX, floorY);
@@ -198,7 +198,7 @@ export function createMageMeteor(image, size = 1) {
                 if (time < impactTime + 0.15) {
                     ctx.globalAlpha = (impactTime + 0.15 - time) * 5;
                     ctx.fillStyle = '#fff';
-                    ctx.fillRect(-50, -50, ARENA_WIDTH + 100, ARENA_HEIGHT + 100);
+                    ctx.fillRect(-900, -450, ARENA_WIDTH + 1800, ARENA_HEIGHT + 900);
                 }
             }
             ctx.restore();

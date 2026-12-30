@@ -216,7 +216,9 @@ export class CombatSystem {
     }
 
     resolveHit(attacker, defender, options = {}) {
-        if (attacker.state === 'spawning' || defender.state === 'spawning') {
+        if (!attacker || !defender
+            || attacker.state === 'spawning' || defender.state === 'spawning'
+            || attacker.state === 'ko' || defender.state === 'ko') {
             return;
         }
         const hitbox = options.hitbox || attacker.getActiveHitbox();
@@ -224,7 +226,7 @@ export class CombatSystem {
         const attackFacing = options.attackFacing ?? attacker.facing;
         const attackUnblockable = options.attackUnblockable ?? attacker.attackUnblockable;
         const hurtbox = defender.getHurtbox();
-        if (!rectsOverlap(hitbox, hurtbox) || defender.state === 'ko') {
+        if (!rectsOverlap(hitbox, hurtbox)) {
             return;
         }
 

@@ -11,9 +11,16 @@ import { CinematicController } from './cinematic.js';
 import { createWarriorUltimate } from './warrior_ultimate.js';
 import { createMageMeteor } from './mage_meteor.js';
 import { createAssassinUltimate } from './assassin_ultimate.js';
-import { createPaladinUltimate } from './paladin_ultimate.js';
+import { createPaladinUltimate, PALADIN_FALL_DAMAGE } from './paladin_ultimate.js';
 
 const MAGE_METEOR_MP_COST = 60;
+const STONE_COLORS = Object.freeze({
+    POWER: '#ff6a2a',
+    SPACE: '#38bdf8',
+    REALITY: '#22c55e',
+    TIME: '#a855f7',
+    MIND: '#facc15'
+});
 
 class PentastoneApp {
     constructor() {
@@ -654,14 +661,7 @@ class PentastoneApp {
             const reward = options?.stoneReward || null;
             if (reward && reward.stone) {
                 const st = reward.stone;
-                const stoneColors = {
-                    POWER: '#ff6a2a',
-                    SPACE: '#38bdf8',
-                    REALITY: '#22c55e',
-                    TIME: '#a855f7',
-                    MIND: '#facc15'
-                };
-                const color = stoneColors[st.id] || '#ffd166';
+                const color = STONE_COLORS[st.id] || '#ffd166';
                 stoneCard.style.setProperty('--stone-color', color);
                 const stoneSprite = this.assets.getSprite(`title_stone_${st.id}`);
                 const imgEl = document.getElementById('overlay-stone-img');
@@ -717,8 +717,11 @@ class PentastoneApp {
             window.removeEventListener('resize', this.battleResizeHandler);
             this.battleResizeHandler = null;
         }
+        this.battle?.assassinUltimate?.interrupt?.();
+        this.battle?.paladinUltimate?.interrupt?.();
         this.battle?.cinematic?.reset();
         document.getElementById('battle-overlay')?.classList.add('hidden');
+        document.getElementById('overlay-stone-card')?.classList.add('hidden');
     }
 
     startBattleLoop() {
@@ -746,15 +749,24 @@ class PentastoneApp {
         if (this.battleAnimId) cancelAnimationFrame(this.battleAnimId);
         this.lastFrameTime = performance.now();
 
+        const battleScreen = document.getElementById('screen-battle');
         const tick = (now) => {
-            const rawDt = Math.min(0.05, (now - this.lastFrameTime) / 1000);
+            if (!this.battle || !battleScreen || !battleScreen.classList.contains('active')) {
+                this.battleAnimId = null;
+                return;
+            }
+            const rawDt = Math.min(0.05, Math.max(0, (now - this.lastFrameTime) / 1000));
             this.lastFrameTime = now;
 
-            if (this.battle && document.getElementById('screen-battle').classList.contains('active')) {
-                this.updateBattle(rawDt);
+            this.updateBattle(rawDt);
+            if (this.battle) {
                 this.renderer.render(ctx, canvas, this.battle, this.battleViewport);
             }
-            this.battleAnimId = requestAnimationFrame(tick);
+            if (this.battle && battleScreen.classList.contains('active')) {
+                this.battleAnimId = requestAnimationFrame(tick);
+            } else {
+                this.battleAnimId = null;
+            }
         };
         this.battleAnimId = requestAnimationFrame(tick);
     }
@@ -944,8 +956,7 @@ class PentastoneApp {
                     const started = b.paladinUltimate.start(player, enemy, () => {
                         const hurtbox = enemy.getHurtbox();
                         if (!hurtbox) return;
-                        const fallDamage = (320 - 80) * 1.5;
-                        const damageMultiplier = (fallDamage + enemy.defense * 0.45)
+                        const damageMultiplier = (PALADIN_FALL_DAMAGE + enemy.defense * 0.45)
                             / Math.max(1, player.getEffectiveAttack());
                         combat.resolveHit(player, enemy, {
                             hitbox: {
@@ -1145,8 +1156,12 @@ class PentastoneApp {
 
         if (!inputLocked) {
             combat.resolveProjectileHits(enemy);
-            combat.resolveHit(player, enemy);
-            combat.resolveHit(enemy, player);
+            if (!cinematic?.isKoActive()) {
+                combat.resolveHit(player, enemy);
+            }
+            if (!cinematic?.isKoActive()) {
+                combat.resolveHit(enemy, player);
+            }
         }
 
         // Guarded fallback KO trigger (if HP hit 0 outside resolveHit, or round timer expired)
