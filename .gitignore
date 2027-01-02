@@ -7,10 +7,15 @@ target/
 # Node dependencies (planet_map_vendor.bundle.js is already bundled)
 node_modules/
 
+# Submission package (uploaded separately to Google Drive)
+submission_drive/
+
 # Local agent & temporary working files
 .agents/
 src/main/tmp_voice_ref/
 tmp_enemy_refs/
+tmp_*/
+tmp_*
 
 # IDE & OS files
 .idea/
