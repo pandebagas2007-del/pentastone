@@ -56,7 +56,7 @@ mvn test package
 ```
 
 **Hasil yang diharapkan:**
-- Kompilasi 14 kelas Java 17 (`src/main/java/com/pentastone/...`) selesai tanpa error.
+- Kompilasi 15 file sumber Java 17 (`src/main/java/com/pentastone/...`) selesai tanpa error.
 - Seluruh **6 kelas pengujian JUnit 5 (35 `@Test`)** berjalan dan lulus 100%:
   - `BattleEngineTest` (4 tests)
   - `GameEngineTest` (6 tests)

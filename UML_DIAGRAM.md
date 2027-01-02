@@ -16,7 +16,7 @@
 
 ## 1. Class Diagram Lengkap (Backend OOP Java 17)
 
-Diagram berikut memetakan seluruh 14 file sumber utama di `src/main/java/com/pentastone/` (termasuk *nested class* `RealmService.Realm`, `BattleEngine.BattleResult`, serta enum `Item.ItemType` dan `BattleEngine.TurnAction`) dengan *visibility* (`-` private, `#` protected, `+` public, `~` package-private) dan relasi OOP yang 100% sesuai kode live.
+Diagram berikut memetakan seluruh 15 file sumber utama di `src/main/java/com/pentastone/` (`Main.java`, 9 file di `model/`, dan 5 file di `engine/`, termasuk *nested class* `RealmService.Realm`, `BattleEngine.BattleResult`, serta enum `Item.ItemType` dan `BattleEngine.TurnAction`) dengan *visibility* (`-` private, `#` protected, `+` public, `~` package-private) dan relasi OOP yang 100% sesuai kode live.
 
 ```mermaid
 classDiagram
